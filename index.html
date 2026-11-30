@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Archivo:wght@400;500&family=Archivo+Narrow:wght@600&family=Noto+Serif+KR:wght@700&family=Noto+Serif+JP:wght@700&family=Noto+Serif+TC:wght@700&family=Noto+Sans:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
-<link rel="stylesheet" href="style.css?v=20261127">
+<link rel="stylesheet" href="style.css?v=20261130">
 <script>document.documentElement.classList.add('js');</script>
 <noscript><style>.panel[hidden] { display: grid !important; margin-bottom: var(--space-lg); } .panel-wrap { position: static; } .lang-menu { display: none; }</style></noscript>
 </head>
@@ -20,6 +20,7 @@
       <div class="brand"><span class="mark"></span><span class="brand-text" data-i18n="brand">알찬랩스</span></div>
       <ul>
         <li><a href="#apps" data-i18n="navApps">만든 앱</a></li>
+        <li><a href="#download" data-i18n="navDl">윈도우·맥 다운로드</a></li>
         <li><a href="#way" data-i18n="navWay">방식</a></li>
         <li><a href="#contact" data-i18n="navContact">문의</a></li>
       </ul>
@@ -57,6 +58,7 @@
           <p class="lead" data-i18n="heroP">알찬랩스는 복잡한 일상을 가볍게 정리할 수 있는 모바일 앱을 만들고 운영합니다.</p>
           <div class="actions">
             <a class="btn" href="#apps" data-i18n="navApps">만든 앱</a>
+            <a class="btn btn--secondary" href="#download" data-i18n="navDl">윈도우·맥 다운로드</a>
             <a class="btn btn--secondary" href="#contact" data-i18n="contactLabel">문의하기</a>
           </div>
         </div>
@@ -66,25 +68,61 @@
       </div>
     </header>
 
-    <aside class="gn-banner" aria-label="새로 나온 앱 소개">
+    <section id="download" class="dl-area" aria-labelledby="dlHeading">
       <div class="container">
-        <a class="gn-banner-link" href="#tabdeck">
-          <img src="assets/icons/tabdeck.png" alt="" width="72" height="72">
-          <span class="gn-banner-text"><span class="gn-banner-tag" data-i18n="tdBannerTag">새로 나왔어요</span><strong data-i18n="tdBannerTitle">TabDeck: 안 쓰는 태블릿·폰을 PC 단축키 패드로</strong><span class="gn-banner-desc" data-i18n="tdBannerDesc">안드로이드 앱은 Google Play에서 받고, PC 프로그램은 맥·윈도우 설치 파일로 받아요. 가입 없이 같은 와이파이로 연결해요</span></span>
-          <span class="gn-banner-cta" data-i18n="tdBannerCta">TabDeck 보기</span>
-        </a>
-        <a class="gn-banner-link" href="geonne/" data-href-ko="geonne/" data-href-en="geonne/en/" data-href-ja="geonne/ja/" data-href-zh="geonne/zh/">
-          <img src="assets/icons/geonne.png" alt="" width="72" height="72">
-          <span class="gn-banner-text"><span class="gn-banner-tag" data-i18n="gnBannerTag">새로 나왔어요</span><strong data-i18n="gnBannerTitle">건네 — 같은 와이파이로 사진·문서·큰 파일을 바로</strong><span class="gn-banner-desc" data-i18n="gnBannerDesc">연달아 보내도 멈추지 않고, 서버도 계정도 없이. 아이폰·안드로이드·맥·윈도우에서 받아요</span></span>
-          <span class="gn-banner-cta" data-i18n="gnBannerCta">건네 소개 보기 →</span>
-        </a>
-        <a class="gn-banner-link" href="caregiver/">
-          <img src="assets/icons/caregiver.png" alt="" width="72" height="72">
-          <span class="gn-banner-text"><span class="gn-banner-tag" data-i18n="cgBannerTag">새로 나왔어요</span><strong data-i18n="cgBannerTitle">산후관리사 스케쥴러: 사무실 근무표를 한곳에서</strong><span class="gn-banner-desc" data-i18n="cgBannerDesc">산모 일정 등록과 관리사 배정을 앱으로. 아이폰·안드로이드는 스토어에서 받고, 컴퓨터는 윈도우 설치 파일을 받거나 웹에서 바로 쓸 수 있어요</span></span>
-          <span class="gn-banner-cta" data-i18n="cgBannerCta">받는 방법 보기</span>
-        </a>
+        <div class="dl-head">
+          <h2 id="dlHeading" data-i18n="dlH2">윈도우·맥용 프로그램 받기</h2>
+          <p class="lead" data-i18n="dlP">앱에서 안내한 윈도우·맥용 프로그램을 여기서 바로 받을 수 있어요.</p>
+        </div>
+        <div class="dl-stage" id="dlStage">
+          <div class="rk-keys" role="group">
+          <button type="button" class="rk-key" data-dl="tabdeck" aria-pressed="false" aria-controls="dlOut">
+            <img src="assets/icons/tabdeck.png" alt="" width="48" height="48">
+            <span class="rk-key-name" data-i18n="tdName">TabDeck</span>
+          </button>
+          <button type="button" class="rk-key" data-dl="geonne" aria-pressed="false" aria-controls="dlOut">
+            <img src="assets/icons/geonne.png" alt="" width="48" height="48">
+            <span class="rk-key-name" data-i18n="gnName">건네</span>
+          </button>
+          <button type="button" class="rk-key" data-dl="caregiver" aria-pressed="false" aria-controls="dlOut">
+            <img src="assets/icons/caregiver.png" alt="" width="48" height="48">
+            <span class="rk-key-name" data-i18n="cgName">산후관리사 스케쥴러</span>
+          </button>
+          </div>
+          <div class="rk-slot" aria-hidden="true"></div>
+          <div class="rk-out" id="dlOut">
+            <div class="rk-receipt" data-dl="tabdeck">
+              <div class="rk-hd">ALCHANLABS</div>
+              <div class="rk-rule"></div>
+              <h3 class="rk-name" data-i18n="tdName">TabDeck</h3>
+              <p class="rk-desc" data-i18n="dlTd">태블릿·폰과 같은 와이파이로 연결하는 윈도우·맥 프로그램</p>
+              <div class="rk-coupon"><a href="https://github.com/AlchanLabs/alchanlabs.github.io/releases/download/tabdeck-win-1.0.0/TabDeck-Server-Setup-1.0.0.exe"><strong>WINDOWS</strong><span><svg class="dl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 19h14"/></svg><span data-i18n="dlGet">설치 파일 받기</span></span></a><a href="https://github.com/AlchanLabs/alchanlabs.github.io/releases/download/tabdeck-mac-1.0.0/TabDeck-Server-1.0.0.dmg"><strong>MAC</strong><span><svg class="dl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 19h14"/></svg><span data-i18n="dlGet">설치 파일 받기</span></span></a></div>
+              <a class="rk-how" href="https://sites.google.com/view/tabdeck/support-ko" target="_blank" rel="noopener" data-href-ko="https://sites.google.com/view/tabdeck/support-ko" data-href-en="https://sites.google.com/view/tabdeck/support-en" data-href-ja="https://sites.google.com/view/tabdeck/support-ja" data-href-zh="https://sites.google.com/view/tabdeck/support-zh-tw" data-href-ru="https://sites.google.com/view/tabdeck/support-ru" data-href-es="https://sites.google.com/view/tabdeck/support-es" data-href-pt="https://sites.google.com/view/tabdeck/support-pt-br" data-href-fr="https://sites.google.com/view/tabdeck/support-fr" data-href-de="https://sites.google.com/view/tabdeck/support-de" data-href-id="https://sites.google.com/view/tabdeck/support-id" data-href-vi="https://sites.google.com/view/tabdeck/support-vi" data-href-th="https://sites.google.com/view/tabdeck/support-th" data-href-it="https://sites.google.com/view/tabdeck/support-it" data-href-tr="https://sites.google.com/view/tabdeck/support-tr"><span data-i18n="cgGuide">설치 방법 보기</span> →</a>
+              <div class="rk-ft">alchanlabs.com</div>
+            </div>
+            <div class="rk-receipt" data-dl="geonne">
+              <div class="rk-hd">ALCHANLABS</div>
+              <div class="rk-rule"></div>
+              <h3 class="rk-name" data-i18n="gnName">건네</h3>
+              <p class="rk-desc" data-i18n="dlGn">같은 와이파이의 기기끼리 파일을 주고받는 윈도우·맥 앱</p>
+              <div class="rk-coupon"><a href="https://github.com/AlchanLabs/alchanlabs.github.io/releases/download/geonne-1.0.0/Geonne-Setup-1.0.0.exe"><strong>WINDOWS</strong><span><svg class="dl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 19h14"/></svg><span data-i18n="dlGet">설치 파일 받기</span></span></a><a href="https://github.com/AlchanLabs/alchanlabs.github.io/releases/download/geonne-1.0.0/Geonne-1.0.0.dmg"><strong>MAC</strong><span><svg class="dl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 19h14"/></svg><span data-i18n="dlGet">설치 파일 받기</span></span></a></div>
+              <a class="rk-how" href="geonne/" data-href-ko="geonne/" data-href-en="geonne/en/" data-href-ja="geonne/ja/" data-href-zh="geonne/zh/"><span data-i18n="cgGuide">설치 방법 보기</span> →</a>
+              <div class="rk-ft">alchanlabs.com</div>
+            </div>
+            <div class="rk-receipt" data-dl="caregiver">
+              <div class="rk-hd">ALCHANLABS</div>
+              <div class="rk-rule"></div>
+              <h3 class="rk-name" data-i18n="cgName">산후관리사 스케쥴러</h3>
+              <p class="rk-desc" data-i18n="dlCg">사무실 컴퓨터의 큰 화면으로 근무표 보기</p>
+              <div class="rk-coupon"><a href="https://github.com/AlchanLabs/alchanlabs.github.io/releases/latest/download/CaregiverScheduler-Setup.exe"><strong>WINDOWS</strong><span><svg class="dl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 19h14"/></svg><span data-i18n="dlGet">설치 파일 받기</span></span></a><a href="https://dolbomi.pages.dev" target="_blank" rel="noopener"><strong>WEB</strong><span><svg class="dl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M18 14v5H5V6h5"/></svg><span data-i18n="cgWeb">웹에서 열기</span></span></a></div>
+              <a class="rk-how" href="caregiver/"><span data-i18n="cgGuide">설치 방법 보기</span> →</a>
+              <div class="rk-ft">alchanlabs.com</div>
+            </div>
+          </div>
+        </div>
       </div>
-    </aside>
+    </section>
+
 
     <section id="apps" class="shelf-area">
       <div class="container">
@@ -351,6 +389,49 @@
       });
     });
     window.addEventListener('resize', positionNotch);
+    // 윈도우·맥 프로그램 받기: 앱 키를 누르면 아래 출력구에서 그 앱의 영수증이 인쇄돼 나온다.
+    // 다른 키를 누르면 이전 영수증이 찢겨 떨어지고 새 영수증이 나오며, 같은 키를 다시 누르면 닫힌다.
+    (function () {
+      var stage = document.getElementById('dlStage');
+      if (!stage) return;
+      var keys = Array.prototype.slice.call(stage.querySelectorAll('.rk-key'));
+      var out = document.getElementById('dlOut');
+      var current = null;
+      function fit(rec, key) {
+        var o = out.getBoundingClientRect(), k = key.getBoundingClientRect(), w = rec.offsetWidth;
+        var x = Math.max(0, Math.min(o.width - w, k.left + k.width / 2 - o.left - w / 2));
+        rec.style.setProperty('--rx', x + 'px');
+        out.style.height = (rec.offsetHeight + 14) + 'px';
+      }
+      function tear(rec) {
+        rec.classList.remove('printing', 'on');
+        rec.classList.add('tearing');
+        setTimeout(function () { rec.classList.remove('tearing'); }, reduceMotion ? 0 : 420);
+      }
+      function open(id) {
+        var next = current === id ? null : id;
+        keys.forEach(function (k) { k.setAttribute('aria-pressed', k.getAttribute('data-dl') === next ? 'true' : 'false'); });
+        var old = current && out.querySelector('.rk-receipt[data-dl="' + current + '"]');
+        if (old) tear(old);
+        current = next;
+        if (!next) { setTimeout(function () { if (!current) out.style.height = '0px'; }, reduceMotion ? 0 : 260); return; }
+        var rec = out.querySelector('.rk-receipt[data-dl="' + next + '"]');
+        var key = stage.querySelector('.rk-key[data-dl="' + next + '"]');
+        setTimeout(function () {
+          if (current !== next) return;
+          rec.classList.remove('tearing');
+          rec.classList.add('on');
+          fit(rec, key);
+          rec.classList.remove('printing'); void rec.offsetWidth; rec.classList.add('printing');
+        }, old && !reduceMotion ? 260 : 0);
+      }
+      keys.forEach(function (k) { k.addEventListener('click', function () { open(k.getAttribute('data-dl')); }); });
+      window.addEventListener('resize', function () {
+        if (!current) return;
+        fit(out.querySelector('.rk-receipt[data-dl="' + current + '"]'), stage.querySelector('.rk-key[data-dl="' + current + '"]'));
+      });
+    })();
+
     window.addEventListener('hashchange', function () {
       var id = (location.hash || '').replace('#', '');
       if (!id || !document.getElementById('panel-' + id)) return;
@@ -358,7 +439,10 @@
       document.getElementById('apps').scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block: 'start'});
     });
     var wanted = (location.hash || '').replace('#', '');
-    if (wanted && document.getElementById('panel-' + wanted)) selectApp(wanted, false);
+    if (wanted && document.getElementById('panel-' + wanted)) {
+      selectApp(wanted, false);
+      requestAnimationFrame(function () { document.getElementById('apps').scrollIntoView({block: 'start'}); });
+    }
     positionNotch();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(positionNotch);
 
@@ -396,8 +480,6 @@
         cgSlot: '웹·PC', cgStatus: '아이폰·안드로이드는 스토어에서, 컴퓨터는 웹과 윈도우 프로그램으로 쓸 수 있어요', cgWin: '윈도우 설치 파일 받기', cgWeb: '웹에서 열기', cgGuide: '설치 방법 보기',
         rfName: '방배치도',
         rfDesc: "실제로 잰 치수대로 방과 가구를 평면도에 그려, 가구를 미리 놓아 보는 도면·배치도 앱입니다. 이사 전이나 새 가구를 사기 전, 가게·사무실을 꾸리기 전에 쓰기 좋고, 문(미닫이문 포함)과 창문을 달고 원하는 모양의 가구도 직접 만들 수 있으며, 예시 원룸으로 바로 둘러볼 수도 있습니다. 공간 문서 1개는 모든 편집 기능이 무료이고, 한 번 결제하면(구독 아님) 문서 무제한과 내보내기·인쇄를 쓸 수 있습니다. 로그인·광고 없이 자료는 기기 안에만 저장됩니다.",
-        gnBannerTag: '새로 나왔어요', gnBannerTitle: '건네 — 같은 와이파이로 사진·문서·큰 파일을 바로', gnBannerDesc: '연달아 보내도 멈추지 않고, 서버도 계정도 없이. 아이폰·안드로이드·맥·윈도우에서 받아요', gnBannerCta: '건네 소개 보기 →',
-        cgBannerTag: '새로 나왔어요', cgBannerTitle: '산후관리사 스케쥴러: 사무실 근무표를 한곳에서', cgBannerDesc: '산모 일정 등록과 관리사 배정을 앱으로. 아이폰·안드로이드는 스토어에서 받고, 컴퓨터는 윈도우 설치 파일을 받거나 웹에서 바로 쓸 수 있어요', cgBannerCta: '받는 방법 보기',
         gnName: '건네', gnSlot: '맥·PC', gnStatus: '아이폰·아이패드·안드로이드는 스토어에서, 맥·윈도우는 설치 파일로 받을 수 있어요', gnMac: '맥 설치 파일 받기',
         gnDesc: '같은 와이파이에 있는 내 기기끼리 사진·동영상, 문서, 수 GB 큰 파일을 선 없이 바로 주고받는 파일 전송 앱입니다. 여러 개를 연달아 보내도 멈추지 않고, 끊겨도 남은 파일만 이어서 보냅니다. 서버와 계정 없이 같은 네트워크 안에서 기기끼리 직접 오가고, 모든 연결은 암호화됩니다. 무료이고 로그인이 없으며, 폰·태블릿 앱에는 하단 광고가 표시됩니다(맥·윈도우 앱에는 없음).',
         tdName: 'TabDeck', tdSlot: '맥·PC',
@@ -406,12 +488,15 @@
         hnName: '허브노트',
         hnDesc: '수업 필기와 강의 녹음, 복습을 한곳에서 하는 태블릿 필기 앱입니다. 워드프로세서나 발표 자료 프로그램처럼 문서를 만드는 기능도 있어, 문서 작업에도 쓸 수 있습니다. Android 태블릿과 iPad(iPadOS)에서 쓸 수 있고, 파일로 내보내고 가져와서 두 기기 사이에 자료를 옮겨 쓸 수 있습니다. 사용자가 쉽게 쓰는 것을 가장 먼저 생각하며 만들고 있습니다.',
         galIos: '갈피록 iOS', galAos: '갈피록 Android', privacy: '개인정보처리방침', support: '고객지원',
-        tdBannerTag: "새로 나왔어요",
-        tdBannerTitle: "TabDeck: 안 쓰는 태블릿·폰을 PC 단축키 패드로",
-        tdBannerDesc: "안드로이드 앱은 Google Play에서 받고, PC 프로그램은 맥·윈도우 설치 파일로 받아요. 가입 없이 같은 와이파이로 연결해요",
-        tdBannerCta: "TabDeck 보기",
         langMenu: "언어",
-        shotAlt: " 앱 화면"
+        shotAlt: " 앱 화면",
+        navDl: "윈도우·맥 다운로드",
+        dlH2: "윈도우·맥용 프로그램 받기",
+        dlP: "앱에서 안내한 윈도우·맥용 프로그램을 여기서 바로 받을 수 있어요.",
+        dlTd: "태블릿·폰과 같은 와이파이로 연결하는 윈도우·맥 프로그램",
+        dlGn: "같은 와이파이의 기기끼리 파일을 주고받는 윈도우·맥 앱",
+        dlCg: "사무실 컴퓨터의 큰 화면으로 근무표 보기",
+        dlGet: "설치 파일 받기"
       },
       en: {
         langLabel: 'Languages',
@@ -445,8 +530,6 @@
         cgSlot: 'Web & PC', cgStatus: 'iPhone and Android from the stores; computers via the web or a Windows program', cgWin: 'Download for Windows', cgWeb: 'Open on the web', cgGuide: 'How to install',
         rfName: 'Room Layout',
         rfDesc: "An app that draws your rooms and furniture to real measurements on a floor plan, so you can try arrangements first. It suits planning a move, buying new furniture, or laying out a shop or office. Add doors (sliding ones too) and windows, make furniture in any shape you need, and explore a sample studio right away. One space document is free with every editing feature; a one-time purchase (not a subscription) unlocks unlimited documents plus export and printing. No sign-in and no ads, and everything stays on your device.",
-        gnBannerTag: 'New', gnBannerTitle: 'Geonne — photos, documents and big files over the same Wi-Fi', gnBannerDesc: 'Many in a row never stall, no server, no account. On iPhone, Android, Mac and Windows.', gnBannerCta: 'See Geonne →',
-        cgBannerTag: 'New', cgBannerTitle: '산후관리사 스케쥴러: a postpartum-care office schedule in one place', cgBannerDesc: 'Register mothers and assign caregivers from the app. Get it on the App Store or Google Play, or use it on a computer with the Windows installer or straight in the browser. The app is in Korean.', cgBannerCta: 'See how to get it',
         gnName: 'Geonne', gnSlot: 'Mac · PC', gnStatus: 'iPhone, iPad and Android from the stores; Mac and Windows as installers', gnMac: 'Download for Mac',
         gnDesc: 'Geonne sends photos, videos, documents and multi-GB files between your own devices on the same Wi-Fi, no cables. Sending many in a row never stalls, and an interrupted transfer sends only what is left. Files go directly between devices on the local network with no server and no account, and every connection is encrypted. It is free and has no login; the phone and tablet apps show a banner ad at the bottom (the Mac and Windows apps have none).',
         tdName: 'TabDeck', tdSlot: 'Mac · PC',
@@ -455,12 +538,15 @@
         hnName: 'HubNote',
         hnDesc: 'A tablet note-taking app that brings class notes, lecture recordings and review together in one place. It also has document-making tools like a word processor or a presentation maker, so you can use it for document work too. It runs on Android tablets and iPad (iPadOS), and you can move your notes between the two by exporting and importing files. Built with the user\u2019s ease of use first.',
         galIos: 'Galpirok iOS', galAos: 'Galpirok Android', privacy: 'Privacy Policy', support: 'Support',
-        tdBannerTag: "New",
-        tdBannerTitle: "TabDeck: turn a spare tablet or phone into a shortcut pad for your PC",
-        tdBannerDesc: "Get the Android app on Google Play and the PC program as a Mac or Windows installer. Connects over the same Wi-Fi, no sign-up.",
-        tdBannerCta: "See TabDeck",
         langMenu: "Language",
-        shotAlt: " app screen"
+        shotAlt: " app screen",
+        navDl: "Windows & Mac downloads",
+        dlH2: "Get the Windows & Mac apps",
+        dlP: "Download the Windows and Mac programs your apps point you to, right here.",
+        dlTd: "The Windows and Mac program your tablet or phone connects to over the same Wi-Fi",
+        dlGn: "The Mac and Windows app for sending files between devices on the same Wi-Fi",
+        dlCg: "See the schedule on a big screen on your office computer",
+        dlGet: "Download installer"
       },
       ja: {
         langLabel: '対応言語',
@@ -495,8 +581,6 @@
         cgSlot: 'Web・PC', cgStatus: 'iPhone・Androidはストアで、パソコンはWebとWindowsプログラムで利用できます', cgWin: 'Windows版をダウンロード', cgWeb: 'Webで開く', cgGuide: 'インストール方法',
         rfName: '部屋レイアウト',
         rfDesc: "実際に測った寸法どおりに部屋と家具を平面図に描き、家具の配置を事前に試せる図面・レイアウトアプリです。引っ越し前や新しい家具を買う前、お店やオフィスづくりに役立ちます。ドア（引き戸も）や窓を付け、好きな形の家具を自作でき、サンプルのワンルームですぐに試せます。空間ドキュメント1つはすべての編集機能が無料で、一度の購入（サブスクリプションではありません）でドキュメント無制限と書き出し・印刷が使えます。ログインも広告もなく、データは端末の中だけに保存されます。",
-        gnBannerTag: '新登場', gnBannerTitle: 'Geonne — 写真も書類も大きなファイルも同じWi-Fiですぐ', gnBannerDesc: '続けて送っても止まらず、サーバーもアカウントも不要。iPhone・Android・Mac・Windowsで使えます。', gnBannerCta: 'Geonneを見る →',
-        cgBannerTag: '新登場', cgBannerTitle: '산후관리사 스케쥴러: 産後ケア事業所のシフトを一か所で', cgBannerDesc: 'アプリで産婦さんの登録とケア担当者の割り当てができます。iPhone・Androidはストアで、パソコンはWindowsインストーラーをダウンロードするか、Webでそのまま使えます。アプリは韓国語で提供されます。', cgBannerCta: '入手方法を見る',
         gnName: 'Geonne', gnSlot: 'Mac・PC', gnStatus: 'iPhone・iPad・Androidはストアで、Mac・Windowsはインストーラーで入手できます', gnMac: 'Mac版をダウンロード',
         gnDesc: '同じWi-Fiにある自分のデバイス同士で、写真・動画、書類、数GBの大きなファイルをケーブルなしですぐにやり取りできるファイル転送アプリです。続けて何件送っても止まらず、途切れても残りのファイルだけを送ります。サーバーもアカウントも使わず、同じネットワーク内でデバイス同士が直接やり取りし、すべての接続は暗号化されます。無料でログインは不要、スマホ・タブレット版は画面下部に広告が表示されます（Mac・Windows版には広告はありません）。',
         tdName: 'TabDeck', tdSlot: 'Mac・PC',
@@ -504,12 +588,15 @@
         tdDesc: '使わなくなったタブレットやスマホを、PCのショートカットパッドに変えるアプリです。動画・写真の編集、配信・ビデオ会議、仕事用ショートカットをキー1つで押せて、時計・CPU・メモリなどのPCの状態もキーに表示できます。携帯用タッチモニターにキー画面を表示して使うこともできます。PCにプログラムをインストールして同じWi-Fiでつなぐだけで、始めるときの登録は不要です。状態表示などの一部の機能は、1回だけ購入するProで使えます。',
         hnName: 'HubNote',
         hnDesc: '授業のノート、講義の録音、復習をひとつにまとめたタブレット向けノートアプリです。ワープロやプレゼン資料のように文書を作る機能もあり、文書作成にも使えます。AndroidタブレットとiPad（iPadOS）で使え、ファイルの書き出しと読み込みで両方のあいだにデータを移せます。使う人が使いやすいことを最優先に作っています。',
-        tdBannerTag: "新登場",
-        tdBannerTitle: "TabDeck：使っていないタブレットやスマホをPCのショートカットパッドに",
-        tdBannerDesc: "AndroidアプリはGoogle Playで、PCプログラムはMac・Windowsのインストーラーで。登録不要、同じWi-Fiで接続します。",
-        tdBannerCta: "TabDeckを見る",
         langMenu: "言語",
-        shotAlt: " アプリ画面"
+        shotAlt: " アプリ画面",
+        navDl: "Windows・Mac版ダウンロード",
+        dlH2: "Windows・Mac版を入手",
+        dlP: "アプリで案内しているWindows・Mac版プログラムを、ここからすぐにダウンロードできます。",
+        dlTd: "タブレット・スマホと同じWi-Fiでつなぐ Windows・Mac プログラム",
+        dlGn: "同じWi-Fiの端末同士でファイルをやり取りする Mac・Windows アプリ",
+        dlCg: "事務所のパソコンの大きな画面でシフトを確認",
+        dlGet: "インストーラーを入手"
       },
       zh: {
         langLabel: '支援語言',
@@ -544,8 +631,6 @@
         cgSlot: '網頁・PC', cgStatus: 'iPhone 與 Android 可在商店下載，電腦可使用網頁與 Windows 版', cgWin: '下載 Windows 版', cgWeb: '在網頁開啟', cgGuide: '安裝說明',
         rfName: '房間配置圖',
         rfDesc: "依實際測量的尺寸，把房間和家具畫在平面圖上，事先試擺家具的平面配置 App。適合搬家前、買新家具前，或規劃店面與辦公室時使用。可加上門（包含拉門）與窗戶、自己做出任何形狀的家具，也能立即用範例套房試玩。1 份空間文件可免費使用所有編輯功能，一次購買（非訂閱）即可使用無限文件與匯出、列印。不需登入、沒有廣告，資料只存在裝置中。",
-        gnBannerTag: '全新推出', gnBannerTitle: 'Geonne — 相片、文件、大型檔案，同一個 Wi-Fi 立即傳', gnBannerDesc: '連續傳送也不會卡住，不需伺服器與帳號。支援 iPhone、Android、Mac 與 Windows。', gnBannerCta: '查看 Geonne →',
-        cgBannerTag: '全新推出', cgBannerTitle: '산후관리사 스케쥴러：月子照護機構的班表一次管理', cgBannerDesc: 'App 可登錄產婦並指派照護員。iPhone 與 Android 可在商店下載，電腦可下載 Windows 安裝檔，或直接在網頁使用。App 以韓文提供。', cgBannerCta: '查看取得方式',
         gnName: 'Geonne', gnSlot: 'Mac・PC', gnStatus: 'iPhone、iPad、Android 可在商店下載，Mac 與 Windows 提供安裝檔', gnMac: '下載 Mac 版',
         gnDesc: '在同一個 Wi-Fi 中，於自己的裝置之間無線傳送相片、影片、文件與數 GB 大型檔案的傳檔 App。連續傳送多筆也不會卡住，傳輸中斷時只會接著傳送剩下的檔案。不需伺服器與帳號，檔案在同一個網路內於裝置之間直接傳輸，所有連線皆經過加密。免費、不需登入，手機與平板 App 底部會顯示廣告（Mac 與 Windows 版沒有廣告）。',
         tdName: 'TabDeck', tdSlot: 'Mac・PC',
@@ -553,12 +638,15 @@
         tdDesc: '把閒置的平板或手機變成電腦快捷鍵面板的 App。影片與照片編輯、直播與視訊會議、工作快捷鍵，一鍵就能按，時鐘、CPU、記憶體等電腦狀態也能顯示在按鍵上。也可以把按鍵畫面顯示在可攜式觸控螢幕上。在電腦安裝程式後，透過同一個 Wi-Fi 連線即可，開始使用不需要註冊。狀態顯示等部分功能可透過一次性購買的 Pro 使用。',
         hnName: 'HubNote',
         hnDesc: '把課堂筆記、課程錄音與複習集中在一起的平板筆記 App。也具備類似文書處理與簡報的文件製作功能，可用於文書作業。可在 Android 平板與 iPad（iPadOS）使用，透過匯出與匯入檔案，就能在兩邊轉移資料。以使用者輕鬆好用為最優先來打造。',
-        tdBannerTag: "全新推出",
-        tdBannerTitle: "TabDeck：把閒置的平板或手機變成 PC 快捷鍵面板",
-        tdBannerDesc: "Android App 可在 Google Play 下載，PC 程式提供 Mac 與 Windows 安裝檔。同一個 Wi-Fi 即可連線，免註冊。",
-        tdBannerCta: "查看 TabDeck",
         langMenu: "語言",
-        shotAlt: " App 畫面"
+        shotAlt: " App 畫面",
+        navDl: "Windows・Mac 下載",
+        dlH2: "下載 Windows・Mac 版",
+        dlP: "App 中提到的 Windows、Mac 版程式，可以直接在這裡下載。",
+        dlTd: "與平板、手機透過同一個 Wi-Fi 連線的 Windows、Mac 程式",
+        dlGn: "在同一個 Wi-Fi 的裝置之間傳送檔案的 Mac、Windows App",
+        dlCg: "在辦公室電腦的大螢幕上查看班表",
+        dlGet: "下載安裝檔"
       },
       ru: {
         langLabel: "Языки",
@@ -608,14 +696,6 @@
         cgGuide: "Как установить",
         rfName: "Room Layout",
         rfDesc: "Приложение, которое рисует комнаты и мебель на плане по реальным размерам, чтобы заранее примерить расстановку. Пригодится перед переездом, покупкой мебели или обустройством магазина и офиса. Добавляйте двери (в том числе раздвижные) и окна, создавайте мебель любой формы и сразу посмотрите пример квартиры-студии. Один документ со всеми функциями редактирования бесплатен; разовая покупка (не подписка) открывает неограниченное число документов, экспорт и печать. Без входа и рекламы, данные хранятся только на устройстве.",
-        gnBannerTag: "Новинка",
-        gnBannerTitle: "Geonne: фото, документы и большие файлы по одной сети Wi-Fi",
-        gnBannerDesc: "Много файлов подряд без зависаний, без сервера и аккаунта. Для iPhone, Android, Mac и Windows.",
-        gnBannerCta: "О Geonne",
-        cgBannerTag: "Новинка",
-        cgBannerTitle: "산후관리사 스케쥴러: график агентства послеродового ухода в одном месте",
-        cgBannerDesc: "Регистрируйте мам и назначайте помощниц в приложении. Скачайте его в App Store или Google Play, а на компьютере используйте программу для Windows или браузер. Приложение на корейском языке.",
-        cgBannerCta: "Как получить",
         gnName: "Geonne",
         gnSlot: "Mac · PC",
         gnStatus: "iPhone, iPad и Android — из магазинов приложений; Mac и Windows — установщиками",
@@ -631,12 +711,15 @@
         galAos: "Galpirok Android",
         privacy: "Политика конфиденциальности",
         support: "Поддержка",
-        tdBannerTag: "Новинка",
-        tdBannerTitle: "TabDeck: ненужный планшет или телефон как панель горячих клавиш для ПК",
-        tdBannerDesc: "Приложение для Android — в Google Play, программа для ПК — установщики для Mac и Windows. Подключение по одной сети Wi-Fi, без регистрации.",
-        tdBannerCta: "Подробнее о TabDeck",
         langMenu: "Язык",
-        shotAlt: " — экран приложения"
+        shotAlt: " — экран приложения",
+        navDl: "Для Windows и Mac",
+        dlH2: "Программы для Windows и Mac",
+        dlP: "Программы для Windows и Mac, о которых говорится в приложениях, можно скачать прямо здесь.",
+        dlTd: "Программа для Windows и Mac, к которой планшет или телефон подключается по одной сети Wi-Fi",
+        dlGn: "Приложение для Mac и Windows для передачи файлов между устройствами в одной сети Wi-Fi",
+        dlCg: "График на большом экране офисного компьютера",
+        dlGet: "Скачать установщик"
       },
       es: {
         langLabel: "Idiomas",
@@ -686,14 +769,6 @@
         cgGuide: "Cómo instalar",
         rfName: "Room Layout",
         rfDesc: "Una app que dibuja tus habitaciones y muebles con medidas reales en un plano para probar la distribución antes. Es útil antes de una mudanza, de comprar muebles o de montar una tienda u oficina. Añade puertas (también correderas) y ventanas, crea muebles de cualquier forma y explora al instante un estudio de ejemplo. Un documento de espacio es gratis con todas las funciones de edición; un pago único (no es una suscripción) desbloquea documentos ilimitados, exportación e impresión. Sin registro ni anuncios, y todo se queda en tu dispositivo.",
-        gnBannerTag: "Novedad",
-        gnBannerTitle: "Geonne: fotos, documentos y archivos grandes por la misma Wi-Fi",
-        gnBannerDesc: "Muchos seguidos sin atascos, sin servidor ni cuenta. Para iPhone, Android, Mac y Windows.",
-        gnBannerCta: "Conoce Geonne",
-        cgBannerTag: "Novedad",
-        cgBannerTitle: "산후관리사 스케쥴러: los turnos de una agencia de cuidado posparto en un solo lugar",
-        cgBannerDesc: "Registra a las madres y asigna cuidadoras desde la app. Descárgala en App Store o Google Play, o úsala en el ordenador con el instalador de Windows o directamente en el navegador. La app está en coreano.",
-        cgBannerCta: "Cómo conseguirla",
         gnName: "Geonne",
         gnSlot: "Mac · PC",
         gnStatus: "iPhone, iPad y Android desde las tiendas; Mac y Windows con instaladores",
@@ -709,12 +784,15 @@
         galAos: "Galpirok Android",
         privacy: "Política de privacidad",
         support: "Soporte",
-        tdBannerTag: "Novedad",
-        tdBannerTitle: "TabDeck: convierte una tablet o un teléfono que no usas en un panel de atajos para tu PC",
-        tdBannerDesc: "La app de Android está en Google Play y el programa para PC, en instaladores para Mac y Windows. Se conecta por la misma Wi-Fi, sin registro.",
-        tdBannerCta: "Conoce TabDeck",
         langMenu: "Idioma",
-        shotAlt: ": pantalla de la app"
+        shotAlt: ": pantalla de la app",
+        navDl: "Descargas para Windows y Mac",
+        dlH2: "Programas para Windows y Mac",
+        dlP: "Descarga aquí mismo los programas para Windows y Mac que te indican las apps.",
+        dlTd: "El programa para Windows y Mac al que se conecta tu tablet o teléfono por la misma Wi-Fi",
+        dlGn: "La app para Mac y Windows que envía archivos entre dispositivos de la misma Wi-Fi",
+        dlCg: "Ver los turnos en la pantalla grande del ordenador de la oficina",
+        dlGet: "Descargar instalador"
       },
       pt: {
         langLabel: "Idiomas",
@@ -764,14 +842,6 @@
         cgGuide: "Como instalar",
         rfName: "Room Layout",
         rfDesc: "Um app que desenha seus cômodos e móveis em medidas reais numa planta, para você testar a disposição antes. Ajuda antes de uma mudança, da compra de móveis ou da montagem de uma loja ou escritório. Adicione portas (inclusive de correr) e janelas, crie móveis de qualquer formato e explore na hora um estúdio de exemplo. Um documento de espaço é grátis com todos os recursos de edição; um pagamento único (não é assinatura) libera documentos ilimitados, exportação e impressão. Sem login e sem anúncios, e tudo fica no seu aparelho.",
-        gnBannerTag: "Novidade",
-        gnBannerTitle: "Geonne: fotos, documentos e arquivos grandes pelo mesmo Wi-Fi",
-        gnBannerDesc: "Vários em sequência sem travar, sem servidor nem conta. Para iPhone, Android, Mac e Windows.",
-        gnBannerCta: "Conheça o Geonne",
-        cgBannerTag: "Novidade",
-        cgBannerTitle: "산후관리사 스케쥴러: a escala de uma agência de cuidados pós-parto num só lugar",
-        cgBannerDesc: "Cadastre mães e atribua cuidadoras pelo app. Baixe na App Store ou no Google Play, ou use no computador com o instalador para Windows ou direto no navegador. O app está em coreano.",
-        cgBannerCta: "Como baixar",
         gnName: "Geonne",
         gnSlot: "Mac · PC",
         gnStatus: "iPhone, iPad e Android pelas lojas; Mac e Windows por instaladores",
@@ -787,12 +857,15 @@
         galAos: "Galpirok Android",
         privacy: "Política de privacidade",
         support: "Suporte",
-        tdBannerTag: "Novidade",
-        tdBannerTitle: "TabDeck: transforme um tablet ou celular parado num painel de atalhos para o PC",
-        tdBannerDesc: "O app para Android está no Google Play e o programa para PC, em instaladores para Mac e Windows. Conecta pelo mesmo Wi-Fi, sem cadastro.",
-        tdBannerCta: "Conheça o TabDeck",
         langMenu: "Idioma",
-        shotAlt: ": tela do app"
+        shotAlt: ": tela do app",
+        navDl: "Downloads para Windows e Mac",
+        dlH2: "Programas para Windows e Mac",
+        dlP: "Baixe aqui mesmo os programas para Windows e Mac indicados nos apps.",
+        dlTd: "O programa para Windows e Mac ao qual o tablet ou celular se conecta pelo mesmo Wi-Fi",
+        dlGn: "O app para Mac e Windows que envia arquivos entre aparelhos no mesmo Wi-Fi",
+        dlCg: "Veja a escala na tela grande do computador do escritório",
+        dlGet: "Baixar instalador"
       },
       fr: {
         langLabel: "Langues",
@@ -842,14 +915,6 @@
         cgGuide: "Installation",
         rfName: "Room Layout",
         rfDesc: "Une app qui dessine vos pièces et vos meubles à leurs vraies dimensions sur un plan, pour tester l’aménagement avant. Idéale avant un déménagement, l’achat de meubles ou l’installation d’une boutique ou d’un bureau. Ajoutez des portes (y compris coulissantes) et des fenêtres, créez des meubles de n’importe quelle forme et explorez tout de suite un studio d’exemple. Un document d’espace est gratuit avec toutes les fonctions d’édition ; un achat unique (pas un abonnement) débloque les documents illimités, l’export et l’impression. Sans connexion ni publicité, et tout reste sur votre appareil.",
-        gnBannerTag: "Nouveau",
-        gnBannerTitle: "Geonne : photos, documents et gros fichiers sur le même Wi-Fi",
-        gnBannerDesc: "Plusieurs à la suite sans blocage, sans serveur ni compte. Sur iPhone, Android, Mac et Windows.",
-        gnBannerCta: "Découvrir Geonne",
-        cgBannerTag: "Nouveau",
-        cgBannerTitle: "산후관리사 스케쥴러 : le planning d’une agence post-partum au même endroit",
-        cgBannerDesc: "Enregistrez les mamans et attribuez les aides depuis l’app. Téléchargez-la sur l’App Store ou Google Play, ou utilisez-la sur ordinateur avec l’installateur Windows ou directement dans le navigateur. L’app est en coréen.",
-        cgBannerCta: "Comment l’obtenir",
         gnName: "Geonne",
         gnSlot: "Mac · PC",
         gnStatus: "iPhone, iPad et Android via les stores ; Mac et Windows via des installateurs",
@@ -865,12 +930,15 @@
         galAos: "Galpirok Android",
         privacy: "Politique de confidentialité",
         support: "Assistance",
-        tdBannerTag: "Nouveau",
-        tdBannerTitle: "TabDeck : une tablette ou un téléphone inutilisé devient un pavé de raccourcis pour votre PC",
-        tdBannerDesc: "L’app Android est sur Google Play, le programme PC en installateurs Mac et Windows. Connexion sur le même Wi-Fi, sans inscription.",
-        tdBannerCta: "Découvrir TabDeck",
         langMenu: "Langue",
-        shotAlt: " : écran de l’app"
+        shotAlt: " : écran de l’app",
+        navDl: "Téléchargements Windows et Mac",
+        dlH2: "Programmes Windows et Mac",
+        dlP: "Téléchargez ici directement les programmes Windows et Mac indiqués dans les apps.",
+        dlTd: "Le programme Windows et Mac auquel votre tablette ou téléphone se connecte sur le même Wi-Fi",
+        dlGn: "L’app Mac et Windows pour échanger des fichiers entre appareils sur le même Wi-Fi",
+        dlCg: "Voir le planning sur le grand écran de l’ordinateur du bureau",
+        dlGet: "Télécharger l’installateur"
       },
       de: {
         langLabel: "Sprachen",
@@ -920,14 +988,6 @@
         cgGuide: "Installation",
         rfName: "Room Layout",
         rfDesc: "Eine App, die Räume und Möbel maßstabsgetreu in einen Grundriss zeichnet, damit du die Einrichtung vorher ausprobieren kannst. Praktisch vor einem Umzug, einem Möbelkauf oder beim Einrichten von Laden oder Büro. Füge Türen (auch Schiebetüren) und Fenster hinzu, entwirf Möbel in jeder Form und sieh dir sofort ein Beispiel-Apartment an. Ein Raumdokument ist mit allen Bearbeitungsfunktionen kostenlos; ein Einmalkauf (kein Abo) schaltet unbegrenzte Dokumente, Export und Druck frei. Ohne Anmeldung und Werbung, und alles bleibt auf deinem Gerät.",
-        gnBannerTag: "Neu",
-        gnBannerTitle: "Geonne: Fotos, Dokumente und große Dateien im selben WLAN",
-        gnBannerDesc: "Viele hintereinander ohne Hänger, ohne Server und Konto. Für iPhone, Android, Mac und Windows.",
-        gnBannerCta: "Geonne entdecken",
-        cgBannerTag: "Neu",
-        cgBannerTitle: "산후관리사 스케쥴러: der Plan eines Wochenbett-Betreuungsdienstes an einem Ort",
-        cgBannerDesc: "Mütter erfassen und Betreuerinnen zuteilen per App. Lade sie im App Store oder bei Google Play, oder nutze sie am Computer mit dem Windows-Installer oder direkt im Browser. Die App ist auf Koreanisch.",
-        cgBannerCta: "So bekommst du sie",
         gnName: "Geonne",
         gnSlot: "Mac · PC",
         gnStatus: "iPhone, iPad und Android aus den Stores; Mac und Windows per Installer",
@@ -943,12 +1003,15 @@
         galAos: "Galpirok Android",
         privacy: "Datenschutzerklärung",
         support: "Support",
-        tdBannerTag: "Neu",
-        tdBannerTitle: "TabDeck: ein ungenutztes Tablet oder Handy als Shortcut-Pad für den PC",
-        tdBannerDesc: "Die Android-App gibt es bei Google Play, das PC-Programm als Installer für Mac und Windows. Verbindung über dasselbe WLAN, ohne Registrierung.",
-        tdBannerCta: "TabDeck entdecken",
         langMenu: "Sprache",
-        shotAlt: " – App-Ansicht"
+        shotAlt: " – App-Ansicht",
+        navDl: "Downloads für Windows & Mac",
+        dlH2: "Programme für Windows & Mac",
+        dlP: "Die Windows- und Mac-Programme, auf die die Apps verweisen, kannst du hier direkt laden.",
+        dlTd: "Das Windows- und Mac-Programm, mit dem sich Tablet oder Handy über dasselbe WLAN verbindet",
+        dlGn: "Die Mac- und Windows-App zum Senden von Dateien zwischen Geräten im selben WLAN",
+        dlCg: "Den Plan auf dem großen Bildschirm des Bürocomputers sehen",
+        dlGet: "Installer laden"
       },
       id: {
         langLabel: "Bahasa",
@@ -998,14 +1061,6 @@
         cgGuide: "Cara memasang",
         rfName: "Room Layout",
         rfDesc: "Aplikasi yang menggambar ruangan dan perabot sesuai ukuran asli di denah, sehingga kamu bisa mencoba tata letak lebih dulu. Cocok sebelum pindahan, membeli perabot, atau menata toko dan kantor. Tambahkan pintu (termasuk pintu geser) dan jendela, buat perabot dengan bentuk apa pun, dan langsung jelajahi contoh studio. Satu dokumen ruang gratis dengan semua fitur edit; sekali bayar (bukan langganan) membuka dokumen tanpa batas, ekspor, dan cetak. Tanpa login dan tanpa iklan, dan semuanya tetap di perangkatmu.",
-        gnBannerTag: "Baru",
-        gnBannerTitle: "Geonne: foto, dokumen, dan file besar lewat Wi-Fi yang sama",
-        gnBannerDesc: "Banyak file berturut-turut tanpa macet, tanpa server dan akun. Untuk iPhone, Android, Mac, dan Windows.",
-        gnBannerCta: "Kenali Geonne",
-        cgBannerTag: "Baru",
-        cgBannerTitle: "산후관리사 스케쥴러: jadwal agen perawatan pascapersalinan di satu tempat",
-        cgBannerDesc: "Daftarkan ibu dan tugaskan perawat lewat aplikasi. Unduh di App Store atau Google Play, atau gunakan di komputer dengan penginstal Windows atau langsung di peramban. Aplikasi ini berbahasa Korea.",
-        cgBannerCta: "Cara mendapatkannya",
         gnName: "Geonne",
         gnSlot: "Mac · PC",
         gnStatus: "iPhone, iPad, dan Android dari toko aplikasi; Mac dan Windows lewat penginstal",
@@ -1021,12 +1076,15 @@
         galAos: "Galpirok Android",
         privacy: "Kebijakan privasi",
         support: "Dukungan",
-        tdBannerTag: "Baru",
-        tdBannerTitle: "TabDeck: ubah tablet atau ponsel yang tak terpakai jadi panel pintasan PC",
-        tdBannerDesc: "Aplikasi Android ada di Google Play, program PC tersedia sebagai penginstal Mac dan Windows. Terhubung lewat Wi-Fi yang sama, tanpa daftar.",
-        tdBannerCta: "Kenali TabDeck",
         langMenu: "Bahasa",
-        shotAlt: " — layar aplikasi"
+        shotAlt: " — layar aplikasi",
+        navDl: "Unduhan Windows & Mac",
+        dlH2: "Program untuk Windows & Mac",
+        dlP: "Unduh langsung di sini program Windows dan Mac yang disebut di aplikasi.",
+        dlTd: "Program Windows dan Mac yang terhubung dengan tablet atau ponsel lewat Wi-Fi yang sama",
+        dlGn: "Aplikasi Mac dan Windows untuk berbagi file antarperangkat di Wi-Fi yang sama",
+        dlCg: "Lihat jadwal di layar besar komputer kantor",
+        dlGet: "Unduh penginstal"
       },
       vi: {
         langLabel: "Ngôn ngữ",
@@ -1076,14 +1134,6 @@
         cgGuide: "Cách cài đặt",
         rfName: "Room Layout",
         rfDesc: "Ứng dụng vẽ phòng và đồ nội thất theo kích thước thật trên mặt bằng để bạn thử cách bố trí trước. Hữu ích trước khi chuyển nhà, mua nội thất mới hay sắp xếp cửa hàng, văn phòng. Thêm cửa (kể cả cửa trượt) và cửa sổ, tự tạo đồ nội thất hình dạng bất kỳ và khám phá ngay một căn hộ mẫu. Một tài liệu không gian miễn phí với mọi tính năng chỉnh sửa; trả một lần (không phải gói đăng ký) để mở khóa tài liệu không giới hạn, xuất và in. Không cần đăng nhập, không quảng cáo, mọi thứ ở lại trên thiết bị.",
-        gnBannerTag: "Mới",
-        gnBannerTitle: "Geonne: ảnh, tài liệu và tệp lớn qua cùng mạng Wi-Fi",
-        gnBannerDesc: "Gửi nhiều tệp liên tục không bị kẹt, không cần máy chủ hay tài khoản. Dành cho iPhone, Android, Mac và Windows.",
-        gnBannerCta: "Tìm hiểu Geonne",
-        cgBannerTag: "Mới",
-        cgBannerTitle: "산후관리사 스케쥴러: lịch của trung tâm chăm sóc sau sinh ở một nơi",
-        cgBannerDesc: "Đăng ký bà mẹ và phân công người chăm sóc ngay trong ứng dụng. Tải trên App Store hoặc Google Play, hoặc dùng trên máy tính với bộ cài Windows hay ngay trên trình duyệt. Ứng dụng bằng tiếng Hàn.",
-        cgBannerCta: "Cách tải về",
         gnName: "Geonne",
         gnSlot: "Mac · PC",
         gnStatus: "iPhone, iPad và Android từ cửa hàng ứng dụng; Mac và Windows bằng bộ cài",
@@ -1099,12 +1149,15 @@
         galAos: "Galpirok Android",
         privacy: "Chính sách quyền riêng tư",
         support: "Hỗ trợ",
-        tdBannerTag: "Mới",
-        tdBannerTitle: "TabDeck: biến máy tính bảng hay điện thoại không dùng thành bảng phím tắt cho PC",
-        tdBannerDesc: "Ứng dụng Android có trên Google Play, chương trình PC có bộ cài cho Mac và Windows. Kết nối qua cùng mạng Wi-Fi, không cần đăng ký.",
-        tdBannerCta: "Tìm hiểu TabDeck",
         langMenu: "Ngôn ngữ",
-        shotAlt: " — màn hình ứng dụng"
+        shotAlt: " — màn hình ứng dụng",
+        navDl: "Tải cho Windows và Mac",
+        dlH2: "Chương trình cho Windows và Mac",
+        dlP: "Tải ngay tại đây các chương trình Windows và Mac mà ứng dụng hướng dẫn.",
+        dlTd: "Chương trình Windows và Mac mà máy tính bảng hoặc điện thoại kết nối qua cùng mạng Wi-Fi",
+        dlGn: "Ứng dụng Mac và Windows để gửi tệp giữa các thiết bị cùng mạng Wi-Fi",
+        dlCg: "Xem lịch trên màn hình lớn của máy tính văn phòng",
+        dlGet: "Tải bộ cài"
       },
       th: {
         langLabel: "ภาษา",
@@ -1154,14 +1207,6 @@
         cgGuide: "วิธีติดตั้ง",
         rfName: "Room Layout",
         rfDesc: "แอปที่วาดห้องและเฟอร์นิเจอร์ตามขนาดจริงลงบนแปลนห้อง เพื่อทดลองจัดวางก่อน เหมาะก่อนย้ายบ้าน ซื้อเฟอร์นิเจอร์ใหม่ หรือจัดร้านและสำนักงาน เพิ่มประตู (รวมถึงประตูบานเลื่อน) และหน้าต่าง สร้างเฟอร์นิเจอร์รูปทรงใดก็ได้ และลองดูห้องตัวอย่างได้ทันที เอกสารพื้นที่ 1 ฉบับใช้ฟรีพร้อมฟีเจอร์แก้ไขทั้งหมด จ่ายครั้งเดียว (ไม่ใช่การสมัครสมาชิก) เพื่อปลดล็อกเอกสารไม่จำกัด การส่งออก และการพิมพ์ ไม่ต้องล็อกอิน ไม่มีโฆษณา และทุกอย่างอยู่ในเครื่อง",
-        gnBannerTag: "ใหม่",
-        gnBannerTitle: "Geonne: รูป เอกสาร และไฟล์ใหญ่ ผ่าน Wi-Fi เดียวกัน",
-        gnBannerDesc: "ส่งหลายไฟล์ติดกันไม่สะดุด ไม่ต้องมีเซิร์ฟเวอร์หรือบัญชี ใช้ได้บน iPhone, Android, Mac และ Windows",
-        gnBannerCta: "รู้จัก Geonne",
-        cgBannerTag: "ใหม่",
-        cgBannerTitle: "산후관리사 스케쥴러: ตารางของศูนย์ดูแลหลังคลอดในที่เดียว",
-        cgBannerDesc: "ลงทะเบียนคุณแม่และมอบหมายผู้ช่วยดูแลผ่านแอป ดาวน์โหลดได้ที่ App Store หรือ Google Play หรือใช้บนคอมพิวเตอร์ด้วยตัวติดตั้ง Windows หรือผ่านเบราว์เซอร์ แอปนี้เป็นภาษาเกาหลี",
-        cgBannerCta: "วิธีดาวน์โหลด",
         gnName: "Geonne",
         gnSlot: "Mac · PC",
         gnStatus: "iPhone, iPad และ Android จากร้านค้าแอป ส่วน Mac และ Windows ใช้ตัวติดตั้ง",
@@ -1177,12 +1222,15 @@
         galAos: "Galpirok Android",
         privacy: "นโยบายความเป็นส่วนตัว",
         support: "ฝ่ายสนับสนุน",
-        tdBannerTag: "ใหม่",
-        tdBannerTitle: "TabDeck: เปลี่ยนแท็บเล็ตหรือโทรศัพท์ที่ไม่ได้ใช้เป็นแผงปุ่มลัดสำหรับ PC",
-        tdBannerDesc: "แอป Android อยู่ใน Google Play ส่วนโปรแกรม PC มีตัวติดตั้งสำหรับ Mac และ Windows เชื่อมต่อผ่าน Wi-Fi เดียวกัน ไม่ต้องสมัคร",
-        tdBannerCta: "รู้จัก TabDeck",
         langMenu: "ภาษา",
-        shotAlt: " หน้าจอแอป"
+        shotAlt: " หน้าจอแอป",
+        navDl: "ดาวน์โหลดสำหรับ Windows และ Mac",
+        dlH2: "โปรแกรมสำหรับ Windows และ Mac",
+        dlP: "ดาวน์โหลดโปรแกรม Windows และ Mac ที่แอปแนะนำได้ที่นี่ทันที",
+        dlTd: "โปรแกรม Windows และ Mac ที่แท็บเล็ตหรือโทรศัพท์เชื่อมต่อผ่าน Wi-Fi เดียวกัน",
+        dlGn: "แอป Mac และ Windows สำหรับส่งไฟล์ระหว่างอุปกรณ์ใน Wi-Fi เดียวกัน",
+        dlCg: "ดูตารางงานบนจอใหญ่ของคอมพิวเตอร์ในสำนักงาน",
+        dlGet: "ดาวน์โหลดตัวติดตั้ง"
       },
       it: {
         langLabel: "Lingue",
@@ -1232,14 +1280,6 @@
         cgGuide: "Come installare",
         rfName: "Room Layout",
         rfDesc: "Un’app che disegna stanze e mobili con le misure reali su una pianta, per provare la disposizione prima. Utile prima di un trasloco, dell’acquisto di mobili o dell’allestimento di un negozio o di un ufficio. Aggiungi porte (anche scorrevoli) e finestre, crea mobili di qualsiasi forma ed esplora subito un monolocale di esempio. Un documento di spazio è gratuito con tutte le funzioni di modifica; un acquisto unico (non è un abbonamento) sblocca documenti illimitati, esportazione e stampa. Senza accesso né pubblicità, e tutto resta sul tuo dispositivo.",
-        gnBannerTag: "Novità",
-        gnBannerTitle: "Geonne: foto, documenti e file grandi sulla stessa Wi-Fi",
-        gnBannerDesc: "Tanti di fila senza blocchi, senza server né account. Per iPhone, Android, Mac e Windows.",
-        gnBannerCta: "Scopri Geonne",
-        cgBannerTag: "Novità",
-        cgBannerTitle: "산후관리사 스케쥴러: i turni di un’agenzia post-parto in un unico posto",
-        cgBannerDesc: "Registra le mamme e assegna le assistenti dall’app. Scaricala da App Store o Google Play, oppure usala sul computer con il programma di installazione per Windows o direttamente nel browser. L’app è in coreano.",
-        cgBannerCta: "Come ottenerla",
         gnName: "Geonne",
         gnSlot: "Mac · PC",
         gnStatus: "iPhone, iPad e Android dagli store; Mac e Windows con installer",
@@ -1255,12 +1295,15 @@
         galAos: "Galpirok Android",
         privacy: "Informativa sulla privacy",
         support: "Assistenza",
-        tdBannerTag: "Novità",
-        tdBannerTitle: "TabDeck: un tablet o un telefono inutilizzato diventa un pannello di scorciatoie per il PC",
-        tdBannerDesc: "L’app Android è su Google Play, il programma per PC come installer per Mac e Windows. Si collega sulla stessa Wi-Fi, senza registrazione.",
-        tdBannerCta: "Scopri TabDeck",
         langMenu: "Lingua",
-        shotAlt: ": schermata dell’app"
+        shotAlt: ": schermata dell’app",
+        navDl: "Download per Windows e Mac",
+        dlH2: "Programmi per Windows e Mac",
+        dlP: "Scarica qui direttamente i programmi per Windows e Mac indicati nelle app.",
+        dlTd: "Il programma per Windows e Mac a cui tablet o telefono si collegano sulla stessa Wi-Fi",
+        dlGn: "L’app per Mac e Windows che invia file tra dispositivi sulla stessa Wi-Fi",
+        dlCg: "Vedi i turni sul grande schermo del computer dell’ufficio",
+        dlGet: "Scarica installer"
       },
       tr: {
         langLabel: "Diller",
@@ -1310,14 +1353,6 @@
         cgGuide: "Nasıl kurulur",
         rfName: "Room Layout",
         rfDesc: "Odalarınızı ve mobilyalarınızı gerçek ölçüleriyle bir plana çizen, yerleşimi önceden denemenizi sağlayan uygulama. Taşınmadan, mobilya almadan ya da bir dükkân veya ofis düzenlemeden önce işe yarar. Kapı (sürgülü kapı dahil) ve pencere ekleyin, istediğiniz şekilde mobilya oluşturun ve örnek bir stüdyo daireyi hemen inceleyin. Bir mekân belgesi tüm düzenleme özellikleriyle ücretsizdir; tek seferlik ödeme (abonelik değil) sınırsız belge, dışa aktarma ve yazdırmayı açar. Giriş ve reklam yok; her şey cihazınızda kalır.",
-        gnBannerTag: "Yeni",
-        gnBannerTitle: "Geonne: aynı Wi-Fi üzerinden fotoğraf, belge ve büyük dosyalar",
-        gnBannerDesc: "Art arda çok dosya, takılmadan; sunucu ve hesap gerekmez. iPhone, Android, Mac ve Windows için.",
-        gnBannerCta: "Geonne hakkında",
-        cgBannerTag: "Yeni",
-        cgBannerTitle: "산후관리사 스케쥴러: doğum sonrası bakım ajansının planı tek yerde",
-        cgBannerDesc: "Anneleri kaydedin ve bakıcıları uygulamadan atayın. App Store veya Google Play’den indirin ya da bilgisayarda Windows yükleyicisiyle veya doğrudan tarayıcıda kullanın. Uygulama Korecedir.",
-        cgBannerCta: "Nasıl edinilir",
         gnName: "Geonne",
         gnSlot: "Mac · PC",
         gnStatus: "iPhone, iPad ve Android mağazalardan; Mac ve Windows yükleyiciyle",
@@ -1333,12 +1368,15 @@
         galAos: "Galpirok Android",
         privacy: "Gizlilik politikası",
         support: "Destek",
-        tdBannerTag: "Yeni",
-        tdBannerTitle: "TabDeck: kullanmadığınız tablet veya telefonu PC kısayol paneline dönüştürün",
-        tdBannerDesc: "Android uygulaması Google Play’de, PC programı Mac ve Windows yükleyicisi olarak sunuluyor. Aynı Wi-Fi üzerinden bağlanır, kayıt gerekmez.",
-        tdBannerCta: "TabDeck hakkında",
         langMenu: "Dil",
-        shotAlt: " uygulama ekranı"
+        shotAlt: " uygulama ekranı",
+        navDl: "Windows ve Mac indirmeleri",
+        dlH2: "Windows ve Mac programları",
+        dlP: "Uygulamalarda anlatılan Windows ve Mac programlarını buradan hemen indirin.",
+        dlTd: "Tablet veya telefonun aynı Wi-Fi üzerinden bağlandığı Windows ve Mac programı",
+        dlGn: "Aynı Wi-Fi’deki cihazlar arasında dosya gönderen Mac ve Windows uygulaması",
+        dlCg: "Çalışma planını ofis bilgisayarının büyük ekranında görün",
+        dlGet: "Yükleyiciyi indir"
       }
     };
     var langMenu = document.getElementById('langMenu');

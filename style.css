@@ -145,16 +145,59 @@ html.lang-swap .hero-text, html.lang-swap .showcase, html.lang-swap .shelf-area 
 
 @media (prefers-reduced-motion: reduce) { .panel.enter { animation: none; } }
 
-/* 건네 소개 배너(첫 화면 바로 아래) */
-.gn-banner { padding-block: 0 var(--space-xl); }
-.gn-banner .container { display: grid; gap: var(--space-md); }
-.gn-banner-link { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: var(--space-lg); align-items: center; padding: var(--space-md) var(--space-lg); text-decoration: none; color: var(--color-ink); background: var(--color-paper-2); border: var(--rule-bar) solid var(--color-ink); box-shadow: var(--shadow-card); transition: transform 0.2s ease, box-shadow 0.2s ease; }
-.gn-banner-link:hover { transform: translate(-2px, -2px); box-shadow: 12px 12px 0 var(--color-paper-3); }
-.gn-banner-link img { width: 72px; height: 72px; border-radius: 16px; }
-.gn-banner-text { display: grid; gap: var(--space-2xs); min-width: 0; }
-.gn-banner-tag { font: 700 var(--text-xs)/1 var(--font-outlier); letter-spacing: 0.04em; color: var(--color-accent); }
-.gn-banner-text strong { font: 700 var(--text-lg)/1.3 var(--font-body); letter-spacing: 0; }
-.gn-banner-desc { font-size: var(--text-sm); color: var(--color-ink-2); }
-.gn-banner-cta { font: 700 var(--text-sm)/1 var(--font-outlier); color: var(--color-accent); padding: var(--space-sm) var(--space-lg); border: var(--rule-bar) solid var(--color-accent); border-radius: var(--radius-pill); white-space: nowrap; }
-.gn-banner-link:hover .gn-banner-cta { background: var(--color-accent); color: var(--color-accent-ink); }
-@media (max-width: 40rem) { .gn-banner-link { grid-template-columns: 56px minmax(0, 1fr); } .gn-banner-link img { width: 56px; height: 56px; } .gn-banner-cta { grid-column: 1 / -1; text-align: center; } }
+
+/* 윈도우·맥 프로그램 받기: 앱 세 개가 누르는 키처럼 놓이고, 누르면 아래 출력구에서 그 앱의 영수증이 「드르륵」 인쇄돼 나온다.
+   받기 단추는 영수증 아래 절취 쿠폰(WINDOWS | MAC). 다른 키를 누르면 이전 영수증이 찢겨 떨어진다 */
+.dl-area { padding-block: 0 var(--space-2xl); }
+.dl-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-xs) var(--space-lg); margin-bottom: var(--space-lg); }
+.dl-head h2 { font-size: var(--text-2xl); }
+.dl-head .lead { color: var(--color-ink-2); font-size: var(--text-md); }
+.dl-stage { --rk-paper: #fffdf8; --rk-mono: "SF Mono", ui-monospace, Menlo, Consolas, "Pretendard Variable", monospace; }
+.rk-keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); }
+.rk-key { display: flex; align-items: center; justify-content: center; gap: var(--space-sm); padding: var(--space-md); border: var(--rule-bar) solid var(--color-ink); border-radius: 14px; background: var(--color-paper-2); color: var(--color-ink); cursor: pointer; box-shadow: 0 6px 0 var(--color-ink); transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out), background-color var(--dur-long) var(--ease-out); }
+.rk-key img { width: 48px; height: 48px; border-radius: 12px; flex: none; }
+.rk-key-name { font: 700 var(--text-md)/1.25 var(--font-body); text-align: left; }
+.rk-key:hover { transform: translateY(2px); box-shadow: 0 4px 0 var(--color-ink); }
+.rk-key[aria-pressed="true"] { transform: translateY(5px); box-shadow: 0 1px 0 var(--color-ink); background: var(--color-paper-3); }
+.rk-slot { position: relative; z-index: 2; height: 18px; margin-top: var(--space-xl); border-radius: 9px; background: var(--color-ink); box-shadow: inset 0 -5px 0 oklch(20% 0.05 258); }
+.rk-out { position: relative; height: 0; transition: height 520ms var(--ease-out); }
+.rk-receipt { position: absolute; top: -6px; left: var(--rx, 0); width: min(380px, 100%); padding: var(--space-lg) var(--space-lg) var(--space-xl); background: var(--rk-paper); color: var(--color-ink); box-shadow: 6px 8px 0 var(--color-paper-3); visibility: hidden;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+          mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%; }
+.rk-receipt.on, .rk-receipt.tearing { visibility: visible; }
+.rk-receipt.printing { animation: rk-print 900ms steps(12, end) both; }
+.rk-receipt.tearing { animation: rk-tear 420ms var(--ease-in) both; }
+@keyframes rk-print { from { clip-path: inset(0 0 100% 0); transform: translateY(-100%); } to { clip-path: inset(0 0 0 0); transform: none; } }
+@keyframes rk-tear { to { opacity: 0; transform: translateY(60px) rotate(-6deg); } }
+.rk-hd { text-align: center; font: 700 14px/1.4 var(--rk-mono); letter-spacing: 0.08em; }
+.rk-rule { border-top: 1px dashed currentColor; margin: var(--space-sm) 0; opacity: 0.6; }
+.rk-name { font: 700 18px/1.35 var(--font-body); }
+.rk-desc { margin-top: var(--space-3xs); font-size: 13px; line-height: 1.5; color: var(--color-ink-2); }
+/* 절취 쿠폰: 점선으로 둘러싼 두 칸, 가위 표시. 칸 하나가 통째로 단추라 누르기 쉽다 */
+.rk-coupon { position: relative; display: grid; grid-template-columns: 1fr 1fr; margin-top: var(--space-lg); border: 2px dashed var(--color-ink); border-radius: 10px; }
+.rk-coupon::before { content: "✂"; position: absolute; top: -13px; left: 14px; padding: 0 4px; background: var(--rk-paper); font-size: 16px; line-height: 1; }
+.rk-coupon a { display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 76px; padding: var(--space-md) var(--space-xs); color: var(--color-ink); text-decoration: none; text-align: center; transition: background-color 200ms var(--ease-out), transform 200ms var(--ease-out); }
+.rk-coupon a + a { border-left: 2px dashed var(--color-ink); }
+.rk-coupon a strong { font: 700 18px/1.2 var(--rk-mono); letter-spacing: 0.06em; }
+.rk-coupon a > span { display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 700; color: var(--color-accent); }
+.rk-coupon a:hover { background: oklch(95% 0.04 40); }
+.rk-coupon a:active { transform: translateY(2px) rotate(-1deg); }
+.rk-coupon a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -4px; }
+.rk-coupon a:hover .dl-ico { animation: dl-nudge 0.6s var(--ease-out); }
+.dl-ico { width: 16px; height: 16px; margin-right: 6px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+@keyframes dl-nudge { 40% { transform: translateY(3px); } }
+.rk-how { display: block; margin-top: var(--space-md); text-align: center; font-size: 13px; color: var(--color-ink); text-decoration: underline; text-underline-offset: 3px; }
+.rk-how:hover { color: var(--color-accent); }
+.rk-ft { margin-top: var(--space-xs); text-align: center; font: 500 12px/1.4 var(--rk-mono); opacity: 0.55; }
+/* 스크립트가 없으면 영수증 세 장을 그냥 차례로 보여 준다 */
+html:not(.js) .rk-out { height: auto; display: grid; gap: var(--space-lg); padding-top: var(--space-md); }
+html:not(.js) .rk-receipt { position: static; visibility: visible; }
+@media (max-width: 47.9rem) {
+  .rk-keys { gap: var(--space-xs); }
+  .rk-key { flex-direction: column; gap: var(--space-xs); padding: var(--space-sm) var(--space-2xs); }
+  .rk-key img { width: 40px; height: 40px; border-radius: 10px; }
+  .rk-key-name { font-size: var(--text-xs); text-align: center; }
+  .rk-slot { margin-top: var(--space-lg); }
+  .rk-receipt { padding: var(--space-md) var(--space-md) var(--space-lg); }
+}
+@media (prefers-reduced-motion: reduce) { .rk-receipt.printing, .rk-receipt.tearing { animation-duration: 1ms; } .rk-out { transition: none; } }
