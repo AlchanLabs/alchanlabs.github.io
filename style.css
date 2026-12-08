@@ -153,7 +153,7 @@ html.lang-swap .hero-text, html.lang-swap .showcase, html.lang-swap .shelf-area 
 .dl-head h2 { font-size: var(--text-2xl); }
 .dl-head .lead { color: var(--color-ink-2); font-size: var(--text-md); }
 .dl-stage { --rk-paper: #fffdf8; --rk-mono: "SF Mono", ui-monospace, Menlo, Consolas, "Pretendard Variable", monospace; }
-.rk-keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); }
+.rk-keys { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-md); }
 .rk-key { display: flex; align-items: center; justify-content: center; gap: var(--space-sm); padding: var(--space-md); border: var(--rule-bar) solid var(--color-ink); border-radius: 14px; background: var(--color-paper-2); color: var(--color-ink); cursor: pointer; box-shadow: 0 6px 0 var(--color-ink); transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out), background-color var(--dur-long) var(--ease-out); }
 .rk-key img { width: 48px; height: 48px; border-radius: 12px; flex: none; }
 .rk-key-name { font: 700 var(--text-md)/1.25 var(--font-body); text-align: left; }
@@ -178,6 +178,7 @@ html.lang-swap .hero-text, html.lang-swap .showcase, html.lang-swap .shelf-area 
 .rk-coupon::before { content: "✂"; position: absolute; top: -13px; left: 14px; padding: 0 4px; background: var(--rk-paper); font-size: 16px; line-height: 1; }
 .rk-coupon a { display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 76px; padding: var(--space-md) var(--space-xs); color: var(--color-ink); text-decoration: none; text-align: center; transition: background-color 200ms var(--ease-out), transform 200ms var(--ease-out); }
 .rk-coupon a + a { border-left: 2px dashed var(--color-ink); }
+.rk-coupon a:only-child { grid-column: 1 / -1; }
 .rk-coupon a strong { font: 700 18px/1.2 var(--rk-mono); letter-spacing: 0.06em; }
 .rk-coupon a > span { display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 700; color: var(--color-accent); }
 .rk-coupon a:hover { background: oklch(95% 0.04 40); }
