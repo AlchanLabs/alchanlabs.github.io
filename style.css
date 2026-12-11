@@ -2,7 +2,7 @@
  * hero: Split, head on the left, the intro film as a paper well on the right · nav: edge-aligned bar · footer: colophon · imagery: the product (real captures and the intro film) · signature: the six-app index that opens a ruled paper well on the app itself · solstice: long-light, brand navy ink and logo coral signal
  * axes: light/high-contrast-serif/warm · posture: restrained · contrast: pass · fold: pass · redesign: full · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: S, the cream-and-serif look could belong to any studio; tied it to the logo's navy and coral and to the real app captures inside the well */
-@import url("./tokens.css");
+@import url("./tokens.css?v=20261211b");
 @import url("./base.css");
 
 body { font-feature-settings: "kern"; word-break: keep-all; line-break: strict; }

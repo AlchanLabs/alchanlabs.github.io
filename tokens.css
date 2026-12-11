@@ -9,20 +9,18 @@
   --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
   --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  --color-paper: oklch(95% 0.022 85); --color-paper-2: oklch(98% 0.012 88); --color-paper-3: oklch(90% 0.032 82);
-  --color-ink: oklch(29% 0.065 258); --color-ink-2: oklch(38% 0.06 256); --color-muted: oklch(47% 0.05 256);
-  --color-rule: oklch(85% 0.03 84);
-  --color-accent: oklch(55% 0.19 33); --color-accent-ink: oklch(98% 0.012 88); --color-focus: oklch(29% 0.065 258);
-  --color-navy: oklch(36% 0.07 255); --color-coral: oklch(67% 0.17 37);
-  --color-gold: oklch(74% 0.14 75); --color-gold-2: oklch(84% 0.11 80); --color-slot: var(--color-gold);
-  --font-display: "Yeseva One", "Noto Serif KR", ui-serif, Georgia, serif;
-  --font-body: "Archivo", "Pretendard Variable", Pretendard, ui-sans-serif, sans-serif;
-  --font-outlier: "Archivo Narrow", "Pretendard Variable", Pretendard, ui-sans-serif, sans-serif;
-  --radius-card: 0; --radius-pill: 999px; --rule-hair: 1px; --rule-bar: 2px;
-  --shadow-card: 10px 10px 0 var(--color-paper-3);
-  --tracking-display: -0.01em; --display-weight: 700;
+  --color-paper: #fff; --color-paper-2: #fff; --color-paper-3: #e9edf5;
+  --color-ink: #17284f; --color-ink-2: #2f3d66; --color-muted: #55628a;
+  --color-rule: #cfd7e6;
+  --color-accent: #17284f; --color-accent-ink: #fff; --color-focus: #f4694a;
+  --color-navy: #17284f; --color-coral: #f4694a;
+  --color-gold: #f4694a; --color-gold-2: #ffd04d; --color-slot: var(--color-gold);
+  --font-display: "Wanted Sans Variable", "Pretendard Variable", sans-serif;
+  --font-body: "Pretendard Variable", Pretendard, ui-sans-serif, sans-serif;
+  --font-outlier: "Pretendard Variable", Pretendard, ui-sans-serif, sans-serif;
+  --radius-card: 12px; --radius-pill: 8px; --rule-hair: 1px; --rule-bar: 2px;
+  --shadow-card: none;
+  --tracking-display: -0.03em; --display-weight: 750;
 }
-:root:lang(ja) { --font-display: "Yeseva One", "Noto Serif JP", ui-serif, serif; --font-body: "Archivo", "Pretendard Variable", "Hiragino Sans", "Noto Sans JP", ui-sans-serif, sans-serif; --font-outlier: "Archivo Narrow", "Hiragino Sans", "Noto Sans JP", ui-sans-serif, sans-serif; }
-:root:lang(zh-Hant-TW) { --font-display: "Yeseva One", "Noto Serif TC", ui-serif, serif; --font-body: "Archivo", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", ui-sans-serif, sans-serif; --font-outlier: "Archivo Narrow", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", ui-sans-serif, sans-serif; }
-:root:lang(ru) { --font-body: "Noto Sans", "Pretendard Variable", ui-sans-serif, sans-serif; --font-outlier: "Noto Sans", "Pretendard Variable", ui-sans-serif, sans-serif; }
-:root:lang(th) { --font-display: "Noto Serif Thai", ui-serif, serif; --font-body: "Archivo", "Noto Sans Thai", "Pretendard Variable", ui-sans-serif, sans-serif; --font-outlier: "Archivo Narrow", "Noto Sans Thai", ui-sans-serif, sans-serif; }
+:root:lang(ja) { --font-display: "Noto Sans JP", "Hiragino Sans", sans-serif; --font-body: "Pretendard Variable", "Hiragino Sans", "Noto Sans JP", sans-serif; --font-outlier: "Pretendard Variable", "Hiragino Sans", "Noto Sans JP", sans-serif; }
+:root:lang(zh-Hant-TW) { --display-weight: 800; --tracking-display: 0; --font-display: "Noto Sans TC", "PingFang TC", sans-serif; --font-body: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif; --font-outlier: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif; }
