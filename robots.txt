@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://alchanlabs.com/sitemap.xml
+
+#DaumWebMasterTool:710f2d1e279aa1610962f29a6fb3c2c15f79e65cccbb359a803cca5aa24c8e71:B5EkreSpcB4xXMZcGTwTDQ==
