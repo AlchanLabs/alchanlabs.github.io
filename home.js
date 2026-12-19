@@ -425,4 +425,18 @@
     });
     ['pointerup', 'pointercancel'].forEach(function (n) { paper.addEventListener(n, function () { pen = null; }); });
   })();
+
+  /* ── 로고 영상: 화면에 들어오면 한 번 재생하고 마지막 로고 장면에서 멈춘다 ──
+     움직임 줄이기를 켰거나 재생이 막히면 표지 그림(마지막 장면)만 보여 준다. */
+  (function () {
+    var v = $('.reel-video');
+    if (!v || calm) return;
+    var poster = v.getAttribute('poster');
+    v.removeAttribute('poster');          // 재생 전에는 첫 장면(빈 바탕)이라 띠와 똑같이 보인다
+    v.preload = 'auto';
+    onView(v, function () {
+      var p = v.play();
+      if (p && p.catch) p.catch(function () { v.setAttribute('poster', poster); });
+    });
+  })();
 })();

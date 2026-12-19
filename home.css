@@ -339,6 +339,10 @@ html:not(.js) .rk-receipt { position: static; visibility: visible; }
 }
 
 /* ── 일하는 방식 ── */
+/* 로고 영상 띠: 영상 바탕색과 같은 색이라 띠와 영상의 경계가 보이지 않는다 */
+.reel { background: #f3f4f9; }
+.reel-video { display: block; width: 100%; max-width: 1400px; height: auto; aspect-ratio: 16 / 9; margin-inline: auto; background: #f3f4f9; }
+
 .way { padding-block: clamp(64px, 9vw, 144px); }
 .way-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 40px; }
 .rules { margin-top: clamp(32px, 5vw, 76px); }
