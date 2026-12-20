@@ -58,17 +58,18 @@ a { color: inherit; }
 .nav ul a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 600; font-size: 0.95rem; }
 .nav ul a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--coral); text-underline-offset: 6px; }
 @media (min-width: 62rem) { .nav ul { display: flex; } }
-.lang-menu { position: relative; margin-left: auto; }
+.lang-menu { position: relative; flex: none; margin-left: auto; }
 @media (min-width: 62rem) { .lang-menu { margin-left: 0; } }
 html:not(.js) .lang-menu { display: none; }
 .lang-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 8px; background: var(--mist); color: var(--navy); font-weight: 600; font-size: 0.9rem; cursor: pointer; }
 .lang-toggle svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .lang-toggle .chev { transition: transform 220ms var(--out); }
 .lang-menu.open .chev { transform: rotate(180deg); }
-.lang-toggle { max-width: 100%; }
-.lang-toggle > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+/* 언어 이름은 어떤 경우에도 줄이지 않는다 — 폰에서 글자가 잰 폭보다 조금만 넓어져도 「한국...」이 됐다. */
+.lang-toggle { white-space: nowrap; }
 .lang-toggle svg { flex: none; }
-@media (max-width: 30rem) { .nav .wrap { gap: 12px; } .brand { font-size: 1.05rem; gap: 8px; } .mark { width: 24px; height: 24px; } .mark::before, .mark::after { width: 15.5px; height: 15.5px; } .lang-menu { min-width: 0; } .lang-toggle svg:not(.chev) { display: none; } .lang-toggle { padding-inline: 11px; } }
+@media (max-width: 30rem) { .nav .wrap { gap: 12px; } .brand { font-size: 1.05rem; gap: 8px; } .mark { width: 24px; height: 24px; } .mark::before, .mark::after { width: 15.5px; height: 15.5px; } .lang-toggle svg:not(.chev) { display: none; } .lang-toggle { padding-inline: 11px; } }
+@media (max-width: 22rem) { .nav .wrap { gap: 8px; } .brand { font-size: 0.95rem; gap: 6px; } .lang-toggle { gap: 5px; padding-inline: 8px; font-size: 0.8rem; } .lang-toggle svg.chev { width: 14px; height: 14px; } }
 .lang-list { position: absolute; top: calc(100% + 8px); right: 0; display: grid; grid-template-columns: repeat(2, minmax(min(9.5rem, calc(50vw - 28px)), 1fr)); gap: 2px; width: max-content; max-width: calc(100vw - 32px); padding: 8px; border: 2px solid var(--navy); border-radius: 12px; background: var(--white); color: var(--navy); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity 200ms, transform 260ms var(--out), visibility 0s linear 200ms; }
 .lang-menu.open .lang-list { opacity: 1; visibility: visible; transform: none; transition: opacity 200ms, transform 260ms var(--out), visibility 0s; }
 .lang-list button { min-height: 42px; padding: 0 12px; border: 0; border-radius: 7px; background: none; text-align: left; font-size: 0.92rem; cursor: pointer; }
