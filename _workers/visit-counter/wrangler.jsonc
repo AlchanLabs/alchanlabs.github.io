@@ -1,0 +1,20 @@
+{
+  // 알찬랩스 홈페이지 방문자 수(오늘·전체)를 세는 작은 서버입니다(2026-12-30).
+  // 방문자의 IP·쿠키·기기 정보는 저장하지 않고, 날짜별 숫자 하나만 올립니다.
+  "name": "alchanlabs-visit-counter",
+  "main": "src/index.js",
+  "compatibility_date": "2026-09-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "alchanlabs-visits",
+      // 2026-12-30 `wrangler d1 create alchanlabs-visits` 로 만든 데이터베이스(식별자는 비밀이 아님).
+      "database_id": "f703da97-56e4-4bec-bbd2-2b86208c1379",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // 한 IP 에서 1분에 10번까지만 올릴 수 있게 하는 브레이크(숫자 부풀리기 방지).
+  "ratelimits": [
+    { "name": "HIT_LIMITER", "namespace_id": "3001", "simple": { "limit": 10, "period": 60 } }
+  ]
+}
