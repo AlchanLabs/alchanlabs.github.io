@@ -22,6 +22,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 /* ── 사진 무대: 화면을 꽉 채우고(cover) 손가락으로 좌우로 밀 수 있다 ── */
 .viewport { position: fixed; inset: 0; overflow: hidden; touch-action: none; cursor: grab; }
 .viewport.drag { cursor: grabbing; }
+body.in-detail .viewport { cursor: pointer; }
 .stage { position: absolute; left: 50%; top: 50%; width: max(100vw, 177.78svh); aspect-ratio: 16 / 9; transform: translate(calc(-50% + var(--pan, 0px)), calc(-50% + var(--lift, 0px))); transition: transform .7s var(--ease); }
 .viewport.drag .stage { transition: none; }
 .layers { position: absolute; inset: 0; transform-origin: var(--ox, 50%) var(--oy, 50%); transition: transform .8s var(--ease); }

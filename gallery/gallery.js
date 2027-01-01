@@ -178,6 +178,8 @@
   btnBack.addEventListener('click', function () { go(cur - 1, -1); });
   $('#cardX').addEventListener('click', closeDetail);
   $('#cardBack').addEventListener('click', closeDetail);
+  // 소개 카드 바깥(사진)을 눌러도 닫힌다. 앱 목록이 열려 있으면 목록만 닫고, 밀던 손짓은 빼고 본다
+  viewport.addEventListener('click', function (e) { if (detail >= 0 && !card.hidden && !card.classList.contains('leaving') && drawer.hidden && Math.abs(e.clientX - startX) < 10) closeDetail(); });
   listBtn.addEventListener('click', function () {
     var open = drawer.hidden; drawer.hidden = !open; listBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
   });

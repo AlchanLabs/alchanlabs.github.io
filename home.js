@@ -36,10 +36,9 @@
 
     function size() {
       W = hero.clientWidth; H = hero.clientHeight;
-      var floor = $('.hero-sub').getBoundingClientRect().bottom - hero.getBoundingClientRect().top;
-      var room = clamp(H - floor - 12, 150, 460);
-      // 조각 넓이의 합이 글 아래 빈 자리를 거의 다 채우도록 아이콘 크기를 거꾸로 셈한다
-      return clamp(Math.sqrt(W * room * 0.6 / 13.4), 54, 180);
+      // 거리 그림의 아래 1/3(길)만 채우도록 아이콘 크기를 거꾸로 셈한다. 더 쌓이면 전시관 건물과 간판을 가린다
+      var room = $('#street').clientHeight * 0.34;
+      return clamp(Math.sqrt(W * room * 0.6 / 13.4), 44, 130);
     }
     function build() {
       cancelAnimationFrame(raf); raf = 0; hold = null;

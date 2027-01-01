@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@800&family=Noto+Sans+TC:wght@800&family=Onest:wght@700&family=Kanit:wght@600&family=Noto+Sans:wght@400;600&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
-<link rel="stylesheet" href="home.css?v=20270112">
+<link rel="stylesheet" href="home.css?v=20270116">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -62,10 +62,15 @@
           <div class="actions">
             <a class="btn" href="#apps" data-i18n="navApps">만든 앱</a>
             <a class="btn btn--line" href="#download" data-i18n="navDl">윈도우·맥 다운로드</a>
-            <a class="btn btn--line btn--gallery" href="gallery/"><span data-i18n="galEnter">3D 전시관 들어가기</span><span class="btn-beta" data-i18n="galBeta">실험 버전</span></a>
           </div>
         </div>
       </div>
+      <!-- 전시관 앞 거리: 그림 어디를 눌러도 3D 전시관으로 들어가고, 앱 아이콘은 그 앞 길에 쌓인다 -->
+      <div class="stage">
+      <a class="street" id="street" href="gallery/" draggable="false">
+        <picture><source media="(max-width: 40rem)" srcset="gallery/img/open_tall.webp?v=20270115"><img src="gallery/img/open_wide.webp?v=20270115" alt="" width="1840" height="846" fetchpriority="high" draggable="false"></picture>
+        <span class="btn street-go"><span data-i18n="galEnter">3D 전시관 들어가기</span><span class="btn-beta" data-i18n="galBeta">실험 버전</span></span>
+      </a>
       <div class="pile" id="pile">
           <a class="bit" href="#calendar" draggable="false"><img src="assets/icons/workschedule.png" alt="" width="192" height="192" draggable="false"><span class="bit-name" data-i18n="calName">근무일정 달력</span></a>
           <a class="bit" href="#galpirok" draggable="false"><img src="assets/icons/galpirok.png" alt="" width="192" height="192" draggable="false"><span class="bit-name" data-i18n="galName">갈피록</span></a>
@@ -76,6 +81,7 @@
           <a class="bit" href="#caregiver" draggable="false"><img src="assets/icons/caregiver.png" alt="" width="192" height="192" draggable="false"><span class="bit-name" data-i18n="cgName">산후관리사 스케쥴러</span></a>
           <a class="bit" href="#diskhealth" draggable="false"><img src="assets/icons/diskhealth.png" alt="" width="192" height="192" draggable="false"><span class="bit-name" data-i18n="dhName">Disk Health</span></a>
           <a class="bit" href="#hubnote" draggable="false"><img src="assets/icons/hubnote.png?v=20261102" alt="" width="192" height="192" draggable="false"><span class="bit-name" data-i18n="hnName">허브노트</span></a>
+      </div>
       </div>
     </header>
 
@@ -1660,7 +1666,7 @@
     applyLang(savedLang && I18N[savedLang] ? savedLang : 'ko');
   </script>
   <script src="assets/vendor/matter-0.20.0.min.js" defer></script>
-  <script src="home.js?v=20261219" defer></script>
+  <script src="home.js?v=20270116" defer></script>
   <script src="visits.js?v=20261230" defer></script>
 </body>
 </html>

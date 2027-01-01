@@ -43,7 +43,6 @@ a { color: inherit; }
 .btn:hover { background: var(--white); color: var(--navy); }
 .btn--line { background: transparent; color: var(--navy); }
 .btn--line:hover { background: var(--navy); color: var(--white); }
-.btn--gallery { gap: 10px; }
 /* 「실험 버전」 표시: 단추 글자색을 그대로 따라 올려놓았을 때도 보인다 */
 .btn-beta { padding: 3px 9px; border: 1.5px solid currentColor; border-radius: 999px; font-size: 0.75rem; font-weight: 650; line-height: 1.3; white-space: nowrap; }
 
@@ -89,12 +88,21 @@ html:not(.js) .lang-menu { display: none; }
 .hero-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 40px; margin-top: clamp(16px, 2vw, 30px); }
 .hero-sub .lead { flex: 1 1 22em; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+/* 전시관 앞 거리 그림. 아이콘 더미와 같은 칸에 겹쳐 놓는다(아이콘 자리는 .hero 기준이라 이 상자에 position 을 주지 않는다) */
+.stage { flex: 1 1 auto; display: grid; margin-top: clamp(20px, 2.4vw, 36px); }
+.stage > * { grid-area: 1 / 1; min-width: 0; }
+.street { position: relative; display: block; overflow: hidden; background: #4a4048; }
+.street img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; transition: transform 1.2s var(--out); }
+.street:hover img { transform: scale(1.025); }
+.street-go { position: absolute; max-width: calc(100% - 2 * var(--pad)); top: clamp(14px, 1.8vw, 28px); left: var(--pad); gap: 10px; border-color: var(--white); background: var(--white); color: var(--navy); }
+.street:hover .street-go { border-color: var(--navy); background: var(--navy); color: var(--white); }
+.street:focus-visible { outline-offset: -6px; }
 /* 물리 움직임이 켜지기 전(스크립트 없음)에는 그냥 한 줄로 놓인 아이콘이다 */
-.pile { flex: 1 1 auto; display: flex; flex-wrap: wrap; align-content: end; gap: 12px; min-height: clamp(250px, 36svh, 380px); padding: 24px var(--pad); }
-.bit { display: block; position: relative; width: 92px; text-decoration: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.pile { flex: 1 1 auto; display: flex; flex-wrap: wrap; align-content: end; gap: 12px; min-height: clamp(330px, 36svh, 560px); padding: 24px var(--pad); pointer-events: none; }
+.bit { pointer-events: auto; display: block; position: relative; width: 92px; text-decoration: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .bit img { width: 100%; height: auto; border-radius: 23%; }
 .bit[href="#diskhealth"] img { transform: scale(1.24); }
-.bit-name { display: block; margin-top: 6px; font-size: 0.8rem; font-weight: 600; line-height: 1.3; text-align: center; }
+.bit-name { display: block; margin-top: 6px; font-size: 0.8rem; font-weight: 600; line-height: 1.3; text-align: center; color: var(--white); }
 .js .pile:not(.plain) { display: block; padding: 0; opacity: 0; }
 .js .pile.live:not(.plain) { opacity: 1; }
 .pile.live { position: static; }
@@ -379,8 +387,8 @@ html:not(.js) .rk-receipt { position: static; visibility: visible; }
 .visits b { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
 
 /* 언어를 바꿀 때 글이 스르륵 바뀐다 */
-.hero-text, .dl .wrap, .apps-head, .app-text, .way .wrap, .contact .wrap, .foot .wrap, .nav ul, .brand-text { transition: opacity 180ms; }
-html.lang-swap :is(.hero-text, .dl .wrap, .apps-head, .app-text, .way .wrap, .contact .wrap, .foot .wrap, .nav ul, .brand-text) { opacity: 0; }
+.hero-text, .street-go, .dl .wrap, .apps-head, .app-text, .way .wrap, .contact .wrap, .foot .wrap, .nav ul, .brand-text { transition: opacity 180ms; }
+html.lang-swap :is(.hero-text, .street-go, .dl .wrap, .apps-head, .app-text, .way .wrap, .contact .wrap, .foot .wrap, .nav ul, .brand-text) { opacity: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

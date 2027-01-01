@@ -29,6 +29,10 @@ export function initUi(api) {
   $('#cardX').addEventListener('click', closeApp); $('#cardBack').addEventListener('click', closeApp);
   const closeDrawer = () => { drawer.hidden = true; listBtn.setAttribute('aria-expanded', 'false'); };
   listBtn.addEventListener('click', () => { const o = drawer.hidden; drawer.hidden = !o; listBtn.setAttribute('aria-expanded', String(o)); });
+  /* 소개 카드 바깥(3D 화면)을 눌러도 닫힌다. 밀어서 둘러보려던 손짓이나, 앱 목록을 닫으려고 누른 것은 빼고 본다 */
+  let out = null; const view = $('#viewport');
+  addEventListener('pointerdown', e => { out = open >= 0 && !opening && drawer.hidden && e.button === 0 && view.contains(e.target) ? [e.clientX, e.clientY] : null; }, true);
+  view.addEventListener('click', e => { if (out && Math.hypot(e.clientX - out[0], e.clientY - out[1]) < 10) closeApp(); out = null; });
   addEventListener('pointerdown', e => { if (!drawer.hidden && !drawer.contains(e.target) && !listBtn.contains(e.target)) closeDrawer(); }, true);
   addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (open >= 0) closeApp(); else if (!drawer.hidden) { closeDrawer(); listBtn.focus(); } });
   D.apps.forEach((a, i) => { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<img src="../assets/icons/' + a.icon + '.png" alt="" width="40" height="40"><b></b>'; b.lastChild.textContent = txt(a, 'name'); b.addEventListener('click', () => openApp(i)); li.append(b); $('#drawerList').append(li); });
