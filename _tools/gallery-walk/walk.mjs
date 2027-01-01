@@ -20,6 +20,7 @@ const touch = matchMedia('(pointer: coarse)').matches;
 const PI = Math.PI, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
 const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const mark = n => performance.mark('walk:' + n);   // 여는 시간을 잴 때 본다
 const photos = () => location.replace('photos.html' + location.hash);
 
 /* ── 그림판: WebGL2 가 없으면 사진 전시관으로 ── */
@@ -30,6 +31,7 @@ catch (e) { photos(); throw e; }
 canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); photos(); });
 renderer.toneMapping = THREE.AgXToneMapping;
 renderer.info.autoReset = false;
+renderer.debug.checkShaderErrors = Q.has('debug') && Q.has('check');   // 켜면 셰이더마다 답을 기다려 첫 장면이 1초 넘게 늦는다
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(60, 1, .05, 700);
 camera.rotation.order = 'YXZ';
@@ -40,12 +42,21 @@ const bar = document.getElementById('veilBar');
 const mgr = new THREE.LoadingManager(), FILES = 87;
 /* 받아야 할 파일 수를 센다. load() 보다 먼저 걸어 두어야 첫 파일부터 센다. */
 let pending = 0, got = 0, asked = 0;
-{ const a = mgr.itemStart, b = mgr.itemEnd, show = () => { if (bar) bar.style.transform = 'scaleX(' + clamp(got / Math.max(asked, FILES), .03, 1) + ')'; };
+{ const a = mgr.itemStart, b = mgr.itemEnd, show = () => { if (bar) bar.style.transform = 'scaleX(' + clamp(got / Math.max(asked, FILES) * .75, .03, .75) + ')'; };
   mgr.itemStart = u => { pending++; asked++; a(u); }; mgr.itemEnd = u => { pending--; got++; b(u); show(); }; }
 const TL = new THREE.TextureLoader(mgr);
+/* 그림은 뒤에서 미리 풀어 둔다(ImageBitmap). <img> 로 올리면 첫 장면에서 한 장씩 푸느라 멈춘다. 오래된 사파리는 옛 방식 */
+const webkitV = /^((?!chrome|android).)*safari/i.test(navigator.userAgent) ? +(navigator.userAgent.match(/Version\/(\d+)/) || [0, 0])[1] : 99;
+const BITMAP = typeof createImageBitmap === 'function' && webkitV >= 17;
+const toGpu = t => { renderer.initTexture(t); poke(); };   // 받는 대로 바로 그래픽 카드에 올려, 첫 장면에 몰리지 않게 한다
+function image(url, flip) {
+  if (!BITMAP) { const t = TL.load(url, toGpu); t.flipY = flip; return t; }
+  const t = new THREE.Texture(), L = new THREE.ImageBitmapLoader(mgr); t.flipY = false;
+  L.setOptions({ imageOrientation: flip ? 'flipY' : 'none', premultiplyAlpha: 'none', colorSpaceConversion: 'none' }).load(url, b => { t.image = b; t.needsUpdate = true; toGpu(t); }); return t;
+}
 function tex(name, { rep = 1, srgb = true, flip = false, clampTo = false } = {}) {
-  const t = TL.load(DIR + name + '.webp' + V);
-  t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.flipY = flip;
+  const t = image(DIR + name + '.webp' + V, flip);
+  t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
   if (clampTo) t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; else { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); }
   t.anisotropy = aniso; return t;
 }
@@ -108,19 +119,20 @@ const S = { ready: false, q: touch ? 1 : 2, dpr: 1 };
 let world, layout, doorL, doorR, composer, bloom, out, refl, hidden = [], cityRoot, env = {};
 
 async function load() {
+  const pm = new THREE.PMREMGenerator(renderer); pm.compileEquirectangularShader();   // 파일을 받는 동안 먼저 준비
   const draco = new DRACOLoader(mgr).setDecoderPath('lib/'); 
   const gl = new GLTFLoader(mgr).setDRACOLoader(draco);
   const [w, props, lay, info, eh, es] = await Promise.all([gl.loadAsync(DIR + 'world.glb' + V), gl.loadAsync(DIR + 'props.glb' + V), json('layout'), json('light'), hdr('env_hall'), hdr('env_street')]);
-  layout = lay;
-  const pm = new THREE.PMREMGenerator(renderer);
+  mark('모양'); layout = lay;
   for (const [k, t] of [['hall', eh], ['street', es]]) { t.mapping = THREE.EquirectangularReflectionMapping; env[k] = pm.fromEquirectangular(t).texture; t.dispose(); }
-  pm.dispose();
+  pm.dispose(); mark('주변빛');
   const sky = tex('sky', { flip: true, clampTo: true }); sky.mapping = THREE.EquirectangularReflectionMapping; sky.generateMipmaps = false; sky.minFilter = THREE.LinearFilter;
   scene.background = sky; scene.backgroundIntensity = info.sky.max;
   const hz = info.sky.horizon; scene.fog = new THREE.FogExp2(new THREE.Color(mix(hz[0], 1, .8) * .62, mix(hz[1], .62, .8) * .62, mix(hz[2], .6, .8) * .66), .0030);
   buildWorld(w.scene, info); buildGround(info); buildProps(props.scene); buildGlow(); buildDoor();
   U.tPuddle.value = tex('puddle', { srgb: false });
-  setupPost();
+  setupPost(); mark('조립');
+  const maps = new Set(); props.scene.traverse(o => { if (o.material) for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap']) if (o.material[k]) maps.add(o.material[k]); }); S.maps = [...maps];
 }
 
 function buildWorld(root, info) {
@@ -262,7 +274,7 @@ function buildDoor() {
 }
 
 function setupPost() {
-  refl = new Reflector(new THREE.PlaneGeometry(1, 1), { textureWidth: 512, textureHeight: 512, multisample: 0, clipBias: .002 }); refl.rotation.x = -PI / 2; refl.position.y = .004; refl.updateMatrixWorld();
+  refl = new Reflector(new THREE.PlaneGeometry(1, 1), { textureWidth: 512, textureHeight: 512, multisample: touch ? 2 : 4, clipBias: .002 }); refl.rotation.x = -PI / 2; refl.position.y = .004; refl.updateMatrixWorld();
   const t = refl.getRenderTarget().texture; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; U.tMirror.value = t;
   composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: touch ? 2 : 4 }));
   composer.addPass(new RenderPass(scene, camera)); bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), .28, .55, 2.8); composer.addPass(bloom);
@@ -398,12 +410,24 @@ function spots() {
   }
 }
 
+/* ── 셰이더 미리 번역 ──
+   three.js 는 어디에 그리는지(화면/그림판)에 따라 다른 셰이더를 만든다. 실제로 그리는 그림판을 걸어 두고 번역해야
+   첫 장면에서 그대로 쓰인다(안 그러면 첫 장면이 하나씩 다시 번역하느라 몇 초 멈춘다). 뒤처리(번짐·마무리)도 함께 한꺼번에 맡긴다. */
+function warm() {
+  const quads = new THREE.Scene(), cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), g = bloom._fsQuad._mesh.geometry, put = m => m && quads.add(new THREE.Mesh(g, m));
+  if (S.q > 0) { put(bloom.materialHighPassFilter); bloom.separableBlurMaterials.forEach(put); put(bloom.compositeMaterial); put(bloom.blendMaterial || bloom.copyMaterial); }
+  const jobs = []; renderer.setRenderTarget(composer.renderTarget1); jobs.push(renderer.compileAsync(scene, camera)); if (quads.children.length) jobs.push(renderer.compileAsync(quads, cam)); renderer.setRenderTarget(null);
+  return Promise.all(jobs);
+}
+
 /* ── 시작 ── */
 load().then(async () => {
   nav = makeNav(layout.colliders); if (Q.has('q')) S.q = +Q.get('q');
+  resize(); const warmed = warm().then(() => mark('번역'));   // 그림을 받는 동안 셰이더를 번역한다
+  for (const t of S.maps) { renderer.initTexture(t); await new Promise(ok => setTimeout(ok)); }   // 소품 그림도 한 장씩 미리 올린다
   await new Promise(ok => { let t = 0; const w = () => (mgr.itemsDone || 0, pending <= 0 || ++t > 400) ? ok() : setTimeout(w, 50); w(); });
-  resize(); const h = location.hash.slice(1); let app = -1; layout.icons.forEach((n, i) => { if (h === 'app-' + n) app = i; }); const m = /^h([0-4])$/.exec(h); if (app >= 0) jump({ ...framePose(app), off: 0, x: 0, yaw: 0, y: layout.frames[app][2] - 4 }); else if (m) api.jumpStop(2 + +m[1]); else if (h === 's1_door') api.jumpStop(1);
+  mark('그림'); if (bar) { bar.style.transition = 'transform 9s cubic-bezier(.1, .7, .3, 1)'; bar.style.transform = 'scaleX(.97)'; } const h = location.hash.slice(1); let app = -1; layout.icons.forEach((n, i) => { if (h === 'app-' + n) app = i; }); const m = /^h([0-4])$/.exec(h); if (app >= 0) jump({ ...framePose(app), off: 0, x: 0, yaw: 0, y: layout.frames[app][2] - 4 }); else if (m) api.jumpStop(2 + +m[1]); else if (h === 's1_door') api.jumpStop(1);
   P.exp = P.y > 0 ? .62 : .74; P.door = P.y > -5.9 && P.y < 5.3 ? 1 : 0;
-  await renderer.compileAsync(scene, camera); S.ready = true; window.GALLERY_OK = true; if (bar) bar.style.transform = 'scaleX(1)'; if (Q.has('debug')) console.log('받은 파일', got, '/', asked); draw(); draw(); ui.ready(); requestAnimationFrame(step); if (app >= 0) setTimeout(() => ui.openApp(app), 500);
+  await warmed; const n0 = renderer.info.programs.length; S.ready = true; window.GALLERY_OK = true; if (bar) { bar.style.transition = ''; bar.style.transform = 'scaleX(1)'; } if (Q.has('debug')) console.log('받은 파일', got, '/', asked); draw(); mark('첫 장면'); if (Q.has('debug')) { const g = renderer.getContext(); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array(4)); mark('실제로 그려짐'); } draw(); mark('둘째 장면'); if (Q.has('debug')) { window.__n = [n0, renderer.info.programs.length]; } ui.ready(); requestAnimationFrame(step); if (app >= 0) setTimeout(() => ui.openApp(app), 500);
   if (Q.has('debug')) window.__g = { P, S, jump, walkTo, renderer, scene, camera, nav, api, draw, U, bloom, poke, get path() { return path; } };
 }).catch(e => { console.error(e); if (!Q.has('debug')) photos(); });
