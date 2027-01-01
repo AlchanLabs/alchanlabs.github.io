@@ -43,6 +43,9 @@ a { color: inherit; }
 .btn:hover { background: var(--white); color: var(--navy); }
 .btn--line { background: transparent; color: var(--navy); }
 .btn--line:hover { background: var(--navy); color: var(--white); }
+.btn--gallery { gap: 10px; }
+/* 「실험 버전」 표시: 단추 글자색을 그대로 따라 올려놓았을 때도 보인다 */
+.btn-beta { padding: 3px 9px; border: 1.5px solid currentColor; border-radius: 999px; font-size: 0.75rem; font-weight: 650; line-height: 1.3; white-space: nowrap; }
 
 /* ── 위쪽 줄 ── */
 .nav { position: sticky; top: 0; z-index: 50; background: var(--white); }

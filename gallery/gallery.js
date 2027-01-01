@@ -143,6 +143,7 @@
     $('#cardName').textContent = appText(ap, 'name');
     $('#cardStatus').textContent = appText(ap, 'status');
     $('#cardDesc').textContent = appText(ap, 'desc');
+    window.galleryShots(ap.icon, lang, L, appText(ap, 'name')); card.scrollTop = 0;
     var links = $('#cardLinks'); links.textContent = '';
     ap.links.forEach(function (l) {
       var a = document.createElement('a');

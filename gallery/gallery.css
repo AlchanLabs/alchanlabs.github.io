@@ -91,6 +91,7 @@ body.in-detail .bar, body.in-detail .hint { opacity: 0; pointer-events: none; tr
 
 /* ── 앱 소개 카드 ── */
 .card { position: fixed; z-index: 30; right: clamp(16px, 5vw, 72px); top: 50%; width: min(420px, calc(100vw - 32px)); max-height: calc(100svh - 120px); overflow: auto; transform: translateY(-50%); padding: 28px; border-radius: 22px; background: rgba(16, 13, 13, .82); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0, 0, 0, .6); animation: cardIn .7s var(--ease) both; }
+.card { scrollbar-width: thin; scrollbar-color: rgba(244, 239, 232, .28) transparent; }
 .card[hidden] { display: none; }
 .card.leaving { animation: cardOut .35s ease both; }
 @keyframes cardIn { from { opacity: 0; transform: translate(28px, -50%); } }
@@ -102,6 +103,13 @@ body.in-detail .bar, body.in-detail .hint { opacity: 0; pointer-events: none; tr
 .card-status { margin: 0 0 4px; font-size: .75rem; color: var(--brass-2); font-weight: 600; line-height: 1.35; }
 .card h2 { margin: 0; font-family: var(--display); font-size: clamp(1.35rem, 2.2vw, 1.7rem); font-weight: 750; letter-spacing: -.02em; line-height: 1.15; text-wrap: balance; }
 .card-desc { margin: 18px 0 0; color: #ded6cc; font-size: .9375rem; line-height: 1.7; text-wrap: pretty; }
+/* 앱 화면 그림 줄: 카드 가장자리까지 이어져 옆으로 더 있다는 것이 보인다 */
+.card-shots { display: flex; gap: 10px; margin: 20px -28px 0; padding: 2px 28px 10px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding: 0 28px; scrollbar-width: thin; scrollbar-color: rgba(244, 239, 232, .3) transparent; }
+.card-shots[hidden] { display: none; }
+.shot { flex: none; height: clamp(220px, 34svh, 320px); padding: 0; border-radius: 12px; overflow: hidden; scroll-snap-align: start; background: rgba(244, 239, 232, .09); box-shadow: 0 0 0 1px var(--line); cursor: zoom-in; transition: transform .25s var(--ease), box-shadow .25s ease; }
+.shot:hover { transform: translateY(-2px); box-shadow: 0 0 0 1.5px var(--brass); }
+.shot img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s ease; }
+.shot.on img { opacity: 1; }
 .card-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
 .card-links a { display: inline-flex; align-items: center; height: 42px; padding: 0 18px; border-radius: 999px; font-size: .875rem; font-weight: 650; text-decoration: none; background: var(--ink); color: #17110d; transition: background .2s ease, transform .2s var(--ease); }
 .card-links a:hover { background: #fff; transform: translateY(-1px); }
@@ -110,6 +118,26 @@ body.in-detail .bar, body.in-detail .hint { opacity: 0; pointer-events: none; tr
 .card-back { margin-top: 22px; display: inline-flex; align-items: center; gap: 6px; font-size: .875rem; font-weight: 600; color: var(--mute); border-bottom: 1px solid transparent; transition: color .2s ease, border-color .2s ease; }
 .card-back:hover { color: var(--ink); border-color: var(--line); }
 
+/* 그림 크게 보기 */
+.zoom { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(10, 8, 8, .9); color: var(--ink); overflow: hidden; animation: zoomIn .28s ease both; }
+.zoom::backdrop { background: transparent; }
+.zoom.leaving { animation: zoomOut .22s ease both; }
+.zoom img { position: absolute; inset: calc(24px + env(safe-area-inset-top, 0px)) 0 calc(56px + var(--safe-b)); margin: auto; max-width: min(calc(100vw - 32px), 640px); max-height: calc(100% - 80px - env(safe-area-inset-top, 0px) - var(--safe-b)); border-radius: 16px; touch-action: pan-y; transition: opacity .25s ease; }
+.zoom.wait img { opacity: 0; }
+.zoom.wait::before { content: ''; position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px; border-radius: 50%; border: 3px solid rgba(244, 239, 232, .2); border-top-color: var(--brass); opacity: 0; animation: zoomSpin .9s linear infinite, zoomIn .2s ease .3s forwards; }
+.zoom-b { position: absolute; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: rgba(17, 14, 14, .72); border: 1px solid var(--line); transition: background .2s ease, opacity .2s ease; }
+.zoom-b[hidden] { display: none; }
+.zoom-b:hover { background: rgba(70, 60, 54, .9); }
+.zoom-b:disabled { opacity: .25; cursor: default; }
+.zoom-b svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.zoom-p { left: max(12px, calc(50% - 420px)); top: calc(50% - 24px); }
+.zoom-f { right: max(12px, calc(50% - 420px)); top: calc(50% - 24px); }
+.zoom-x { right: 16px; top: calc(16px + env(safe-area-inset-top, 0px)); }
+.zoom-n { position: absolute; left: 0; right: 0; bottom: calc(18px + var(--safe-b)); margin: 0; text-align: center; font-size: .875rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+@keyframes zoomIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes zoomOut { to { opacity: 0; } }
+@keyframes zoomSpin { to { transform: rotate(1turn); } }
+
 @media (max-width: 760px) {
   body.in-detail .stage { --lift: -17svh; }
   .card { right: 0; left: 0; top: auto; bottom: 0; width: auto; max-height: 64svh; transform: none; padding: 22px 20px calc(22px + var(--safe-b)); border-radius: 22px 22px 0 0; animation: sheetIn .6s var(--ease) both; }
@@ -117,6 +145,7 @@ body.in-detail .bar, body.in-detail .hint { opacity: 0; pointer-events: none; tr
   @keyframes sheetIn { from { opacity: 0; transform: translateY(40px); } }
   @keyframes sheetOut { to { opacity: 0; transform: translateY(40px); } }
   .card-head img { width: 56px; height: 56px; border-radius: 14px; }
+  .card-shots { margin-inline: -20px; padding-inline: 20px; scroll-padding: 0 20px; }
 }
 
 /* ── 여는 중 화면(눌러도 반응 없는 것처럼 보이지 않게) ── */

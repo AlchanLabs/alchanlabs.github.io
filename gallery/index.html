@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0d0b0c">
 <title>AlchanLabs 3D 전시관</title>
 <meta name="description" content="알찬랩스가 만든 앱을 전시관을 걸어 다니며 만나 보세요. 액자를 누르면 앱 소개와 스토어 링크가 나옵니다.">
@@ -12,18 +12,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@800&family=Noto+Sans+TC:wght@800&family=Onest:wght@700&family=Kanit:wght@600&family=Noto+Sans:wght@400;600&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
-<link rel="stylesheet" href="gallery.css?v=20270102">
+<link rel="stylesheet" href="gallery.css?v=20270113">
+<link rel="stylesheet" href="walk.css?v=20270113">
 </head>
-<body>
-  <div class="viewport" id="viewport" aria-live="polite">
-    <div class="stage" id="stage">
-      <div class="layers" id="layers">
-        <img class="layer" id="layerA" alt="" draggable="false">
-        <img class="layer" id="layerB" alt="" draggable="false">
-        <div class="spots" id="spots"></div>
-      </div>
-      <img class="detail-img" id="detailImg" alt="" draggable="false">
-    </div>
+<body class="walk">
+  <div class="viewport" id="viewport">
+    <canvas id="view" aria-hidden="true"></canvas>
+    <i class="mark" id="mark" aria-hidden="true"><b></b></i>
+    <div class="spots" id="spots"></div>
     <div class="shade" aria-hidden="true"></div>
   </div>
 
@@ -35,9 +31,12 @@
 
   <nav class="drawer" id="drawer" aria-label="apps" hidden>
     <ul id="drawerList"></ul>
+    <a class="drawer-photos" href="photos.html" data-t="galPhotos">사진으로 보기</a>
   </nav>
 
-  <p class="hint" id="hint" data-t="galHint" aria-hidden="true">마음에 드는 그림을 눌러 보세요</p>
+  <p class="hint" id="help" role="status"></p>
+
+  <div class="stick" id="stick" aria-hidden="true"><i id="knob"></i></div>
 
   <footer class="bar" id="bar">
     <button type="button" class="step" id="btnBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span data-t="galBack">뒤로 가기</span></button>
@@ -49,16 +48,24 @@
     <button type="button" class="card-x" id="cardX" aria-label="닫기" data-t-aria="galClose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="card-head"><img id="cardIcon" src="" alt="" width="72" height="72"><div><p class="card-status" id="cardStatus"></p><h2 id="cardName"></h2></div></div>
     <p class="card-desc" id="cardDesc"></p>
+    <div class="card-shots" id="cardShots" role="group" hidden></div>
     <div class="card-links" id="cardLinks"></div>
     <button type="button" class="card-back" id="cardBack"><span data-t="galBackHall">복도로 돌아가기</span></button>
   </aside>
 
-  <div class="veil" id="veil" role="status"><div class="ring" aria-hidden="true"><i></i></div><p data-t="galLoading">전시관을 여는 중입니다…</p></div>
+  <div class="fade" id="fade" aria-hidden="true"></div>
+  <div class="veil" id="veil" role="status"><div class="ring" aria-hidden="true"><i></i></div><p data-t="galLoading">전시관을 여는 중입니다…</p><div class="veil-bar" aria-hidden="true"><i id="veilBar"></i></div></div>
 
   <noscript><p class="nojs">3D 전시관은 자바스크립트가 켜져 있어야 볼 수 있습니다. <a href="../">홈페이지로 돌아가기</a></p></noscript>
 
-  <script src="gallery-data.js?v=20270102"></script>
-  <script src="tour-data.js?v=20270102"></script>
-  <script src="gallery.js?v=20270102"></script>
+  <script>
+    window.GALLERY_V = '20270112';
+    /* 시작하기 전에 오류가 나면 사진 전시관으로 보낸다 */
+    addEventListener('error', function () { if (!window.GALLERY_OK && !/[?&]debug/.test(location.search)) location.replace('photos.html' + location.hash); });
+  </script>
+  <script src="gallery-data.js?v=20270113"></script>
+  <script src="shots-data.js?v=20270113"></script>
+  <script src="shots.js?v=20270113"></script>
+  <script src="walk.js?v=20270113"></script>
 </body>
 </html>

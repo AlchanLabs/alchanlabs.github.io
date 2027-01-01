@@ -1,0 +1,43 @@
+/* 실시간으로 걷는 전시관에만 쓰는 모양. 공통(단추·카드·목록)은 gallery.css 를 그대로 쓴다. */
+body.walk { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.walk .shade { background: linear-gradient(to bottom, rgba(0, 0, 0, .34), transparent 15%, transparent 78%, rgba(0, 0, 0, .4)); }
+.walk .spots { pointer-events: none; }
+.walk .spot { left: 0; top: 0; width: 0; height: 0; pointer-events: auto; touch-action: none; transition: none; }
+.walk .spot[hidden] { display: none; }
+.walk .spot::after { transform: scale(var(--dot, 1)); }
+.walk .spot:hover::after { transform: scale(calc(var(--dot, 1) * 1.25)); }
+.walk .viewport.drag .spot { cursor: grabbing; }
+
+/* 걸어갈 자리 표시: 바닥에 퍼지는 고리 */
+.mark { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; pointer-events: none; }
+.mark b { position: absolute; left: -34px; top: -13px; width: 68px; height: 26px; border-radius: 50%; border: 2.5px solid var(--brass-2); box-shadow: 0 0 18px rgba(232, 184, 113, .6), inset 0 0 14px rgba(232, 184, 113, .4); }
+.mark.go { animation: markFade 1.3s ease both; }
+.mark.go b { animation: markRing 1.3s var(--ease) both; }
+@keyframes markFade { 0%, 55% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes markRing { from { transform: scale(.25); } to { transform: scale(1); } }
+
+.walk .hint { width: max-content; max-width: min(620px, calc(100vw - 32px)); border-radius: 20px; line-height: 1.5; text-wrap: balance; white-space: normal; }
+.drawer-photos { display: block; margin: 6px 4px 2px; padding: 12px 8px 8px; border-top: 1px solid var(--line); text-align: center; font-size: .8125rem; color: var(--mute); text-decoration: none; }
+.drawer-photos:hover { color: var(--ink); }
+
+/* 손가락 기기의 걷기 손잡이 */
+.stick { display: none; position: fixed; z-index: 20; left: calc(20px + env(safe-area-inset-left, 0px)); bottom: calc(92px + var(--safe-b)); width: 104px; height: 104px; border-radius: 50%; background: rgba(17, 14, 14, .34); border: 1.5px solid rgba(244, 239, 232, .34); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); touch-action: none; transition: opacity .3s ease, background .2s ease; }
+.stick i { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: rgba(244, 239, 232, .88); box-shadow: 0 3px 12px rgba(0, 0, 0, .4); transition: transform .25s var(--ease); }
+.stick.on { background: rgba(17, 14, 14, .55); } .stick.on i { transition: none; }
+.touch .stick { display: block; }
+.touch.walk .hint { bottom: calc(212px + var(--safe-b)); }
+body.in-detail .stick { opacity: 0; pointer-events: none; }
+@media (max-height: 480px) { .stick { bottom: calc(18px + var(--safe-b)); width: 92px; height: 92px; } .touch.walk .hint { bottom: calc(84px + var(--safe-b)); } .walk .bar { bottom: calc(12px + var(--safe-b)); } }
+
+.fade { position: fixed; z-index: 28; inset: 0; background: #0d0b0c; opacity: 0; pointer-events: none; transition: opacity .32s ease; }
+.fade.on { opacity: 1; }
+.veil-bar { width: 168px; height: 3px; border-radius: 3px; overflow: hidden; background: rgba(244, 239, 232, .14); }
+.veil-bar i { display: block; height: 100%; background: var(--brass); transform: scaleX(.03); transform-origin: left; transition: transform .35s ease; }
+
+/* 폰: 긴 언어(독일어 등)에서 아래 단추가 화면을 넘지 않게 「뒤로」는 화살표만 보인다(읽어 주는 글은 남는다) */
+@media (max-width: 440px) {
+  .walk .bar { max-width: calc(100vw - 24px); }
+  .walk #btnBack { padding: 0 14px; }
+  .walk #btnBack span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
